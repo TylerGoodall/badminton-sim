@@ -1,11 +1,100 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function Play(){
 const [event, setEvent] = useState("");
-    
+const [players, setPlayers] = useState([]);
+const [clicked, setClicked] =  useState(false);
+const [selPlayer, setSelPlayer] = useState();
+
+const generatePlayers = () => {
+    const allPlayers = []
+
+    for (let i = 0; i < 16; i++) {
+        let stats = generatePlayerStats();
+        const player = {
+            Name: `Player ${i+1}`,
+            Stats: stats,
+            Overall: calculateOverall(stats),
+        }
+        allPlayers.push(player)
+        //console.log(player);
+    }
+
+    setPlayers(allPlayers)
+}
+
+const generatePlayerStats = () => {
+    const min = 1;
+    const max = 20;
+    const stats = {
+        Serve: Math.floor(Math.random() * (max - min)) + min,
+        "Serve Return": Math.floor(Math.random() * (max - min)) + min,
+        Smash: Math.floor(Math.random() * (max - min)) + min,
+        Clear: Math.floor(Math.random() * (max - min)) + min,
+        "Drop Shot": Math.floor(Math.random() * (max - min)) + min,
+        Lift: Math.floor(Math.random() * (max - min)) + min,
+        "Net Shots": Math.floor(Math.random() * (max - min)) + min,
+        Drive: Math.floor(Math.random() * (max - min)) + min,
+        Defence: Math.floor(Math.random() * (max - min)) + min,
+        Forehand: Math.floor(Math.random() * (max - min)) + min,
+        Backhand: Math.floor(Math.random() * (max - min)) + min,
+        Bevel: Math.floor(Math.random() * (max - min)) + min,
+        Panhandle: Math.floor(Math.random() * (max - min)) + min,
+        "Shot Selection": Math.floor(Math.random() * (max - min)) + min,
+        Composure: Math.floor(Math.random() * (max - min)) + min,
+        Anticipation: Math.floor(Math.random() * (max - min)) + min,
+        Positioning: Math.floor(Math.random() * (max - min)) + min,
+        Motivation: Math.floor(Math.random() * (max - min)) + min,
+        Footwork: Math.floor(Math.random() * (max - min)) + min,
+        Stamina: Math.floor(Math.random() * (max - min)) + min,
+        Speed: Math.floor(Math.random() * (max - min)) + min,
+        Agility: Math.floor(Math.random() * (max - min)) + min,
+        Reflexes: Math.floor(Math.random() * (max - min)) + min,
+        "Natural Fitness": Math.floor(Math.random() * (max - min)) + min,
+    }
+
+    return stats;
+}
+
+const calculateOverall = (stats) => {
+    let count = 0;
+    for (const stat of Object.keys(stats)) {
+        count += stats[stat]
+    }
+
+    return Math.floor((count / 24) * 5)
+}
+
+const handleSelectPlayer = (player) => {
+    setSelPlayer(player);
+    setClicked(false);
+}
+
+function listPlayers() {
+    const randomisePlayers = players.sort(() => Math.random() - .5)
+    const randomPlayers = randomisePlayers.slice(0, 5)
+
+    return (
+        <div className="grid gap-1">
+            {randomPlayers.map(player => 
+                <div key={player.Name} className="flex bg-red-700 hover:bg-red-900 p-1 rounded-md" onClick={() => handleSelectPlayer(player)}>
+                    <p className="text-[#f0eee9] mr-3">{player.Name}</p>
+                    <p className="text-[#f0eee9]">{player.Overall}</p>
+                    {/*console.log(player)*/}
+                </div>
+            )}
+        </div>
+    )
+}
+
+useEffect(() => {
+    generatePlayers();
+}, []) 
+
     return(
         <>
-            <div className="h-screen w-screen bg-[#0f1111]">
+        {console.log(players)}
+            <div className="h-100dvh w-screen bg-[#0f1111]">
                 <div className="flex p-[10rem] justify-center">
                     <div className="basis-1/2">
                         <h2 className="text-[#f0eee9] font-bold mb-2">Your Team</h2>
@@ -18,6 +107,7 @@ const [event, setEvent] = useState("");
                                 </div>
                             </div>
                         </div>
+                        {selPlayer != null ? <div className="text-[#f0eee9]">You selected {selPlayer.Name}</div> : <></>}
                     </div>
                     <div className="basis-1/2">
                         <div className="flex flex-col">
@@ -32,9 +122,10 @@ const [event, setEvent] = useState("");
                                 </div>
                             </div>
                             <div className="flex w-[14rem] justify-center">
-                                <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1">Spin</button>
+                                <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={() => setClicked(true)}>Spin</button>
                             </div>
                         </div>
+                        {clicked ? listPlayers() : <></>}
                     </div>
                 </div>
             </div>
