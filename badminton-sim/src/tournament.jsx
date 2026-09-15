@@ -19,10 +19,13 @@ function Modal({isOpen, onClose, children}) {
 function Tournament() {
 const params = useParams();
 const [isOpen, setIsOpen] = useState(false);
+const [selected, setSelected] = useState();
 const [player, setPlayer] = useState();
-const [remainingPlayers, setRemainingPlayers] = useState([]);
+const [allPlayers, setAllPlayers] = useState([]);
 const [loading, setLoading] = useState(true);
 const [opponent, setOpponent] = useState();
+const rounds = ["Round of 16", "Quarter-Final", "Semi-Final", "Final"];
+const [round, setRound] = useState(0);
 
 const [playerSet1Score, setPlayerSet1Score] = useState();
 const [playerSet2Score, setPlayerSet2Score] = useState();
@@ -31,7 +34,7 @@ const [opponentSet1Score, setOpponentSet1Score] = useState();
 const [opponentSet2Score, setOpponentSet2Score] = useState();
 const [opponentSet3Score, setOpponentSet3Score] = useState();
 
-const [playerWon, setPlayerWon] = useState();
+const [playerWon, setPlayerWon] = useState(false);
 
 const getOpponent = (allPlayers) => {
     const randomisePlayers = allPlayers.sort(() => Math.random() - .5);
@@ -40,18 +43,27 @@ const getOpponent = (allPlayers) => {
     console.log(JSON.stringify(randomPlayer))
 }
 
-const calcWinProb = (stats) => {
+const resetScoreboard = () => {
+    setPlayerSet1Score();
+    setPlayerSet2Score();
+    setPlayerSet3Score();
+    setOpponentSet1Score();
+    setOpponentSet2Score();
+    setOpponentSet3Score();
+}
+
+const calcWinProb = (players) => {
     let playerProb = 0.5;
 
-    for (const stat of Object.keys(stats)) {
-        if (player.Stats[stat] > opponent.Stats[stat]) {
+    for (const stat of Object.keys(players[0].Stats)) {
+        if (players[0].Stats[stat] > players[1].Stats[stat]) {
             playerProb += 0.01
-        } else if (player.Stats[stat] < opponent.Stats[stat]) {
+        } else if (players[0].Stats[stat] < players[1].Stats[stat]) {
             playerProb -= 0.01
         }
     }
 
-    console.log(`Player Prob: ${playerProb}`);
+    //console.log(`Player Prob: ${playerProb}`);
     return playerProb;
 }
 
@@ -73,7 +85,7 @@ const handlePlayerSetScoreUpdate = (set, newScore) => {
     } else if (set == 2) {
         setPlayerSet3Score(newScore);
     }
-    console.log(`New Player Score: ${newScore}`);
+    //console.log(`New Player Score: ${newScore}`);
 }
 
 const handleOpponentSetScoreUpdate = (set, newScore) => {
@@ -84,19 +96,37 @@ const handleOpponentSetScoreUpdate = (set, newScore) => {
     } else if (set == 2) {
         setOpponentSet3Score(newScore);
     }
-    console.log(`New Opp Score: ${newScore}`);
+    //console.log(`New Opp Score: ${newScore}`);
 }
 
-const simMatch = async () => {
+const simMatch = async (players) => {
+    let isPlayer = false; 
+
+    if (players.includes(selected)) {
+        //console.log(`YOUR SELECTED PLAYER IS PLAYING`);
+        isPlayer = true;
+        setPlayer(players[0]);
+        setOpponent(players[1]);
+        resetScoreboard();
+        //setOpponent(players.filter(a => a.Name != player.Name));
+        /*if (players[0] === player) {
+            setPlayer(players[0]);
+            setOpponent(players[1]);
+        } else {
+            setPlayer(players[1]);
+            setOpponent(players[0]);
+        }*/
+    }
+    
     const sets = 3;
     let playerSetsWon = 0;
     let opponentSetsWon = 0;
 
-    const playerWinProb = calcWinProb(player.Stats); 
+    const playerWinProb = calcWinProb(players); 
     const opponentWinProb = 1 - playerWinProb;
     const winProbs = [playerWinProb, opponentWinProb];
     let server = Math.floor(Math.random() * 2);
-    console.log(`Server: ${server}`)
+    //console.log(`Server: ${server}`)
 
     for (let i = 0; i < sets; i++) {
         //console.log(`Player Sets: ${playerSetsWon}, Opp Sets: ${opponentSetsWon}`);
@@ -112,35 +142,43 @@ const simMatch = async () => {
             if (wonPoint(winProbs[server])) {
                 if (server == 0) {
                     playerScore++;
-                    await delay(200);
-                    handlePlayerSetScoreUpdate(i, playerScore);
+                    if (isPlayer) {
+                        await delay(200);
+                        handlePlayerSetScoreUpdate(i, playerScore);
+                    }
                 } else {
                     opponentScore++;
-                    await delay(200);
-                    handleOpponentSetScoreUpdate(i, opponentScore);
+                    if (isPlayer) {
+                        await delay(200);
+                        handleOpponentSetScoreUpdate(i, opponentScore);
+                    }
                 }
             } else {
                 if (server == 0) {
                     playerScore++;
-                    await delay(200);
-                    handlePlayerSetScoreUpdate(i, playerScore);
+                    if (isPlayer) {
+                        await delay(200);
+                        handlePlayerSetScoreUpdate(i, playerScore);
+                    }
                 } else {
                     opponentScore++;
-                    await delay(200);
-                    handleOpponentSetScoreUpdate(i, opponentScore);
+                    if (isPlayer) {
+                        await delay(200);
+                        handleOpponentSetScoreUpdate(i, opponentScore);
+                    }
                 }
                 server = 1 - server;
             }
             
-            console.log(`Set ${i+1}: ${player.Name}: ${playerScore} - ${opponent.Name}: ${opponentScore}`);
+            //console.log(`Set ${i+1}: ${player.Name}: ${playerScore} - ${opponent.Name}: ${opponentScore}`);
 
             if (playerScore >= 21 && (playerScore - opponentScore >= 2)) {
                 playerSetsWon++;
-                console.log(`21 Player Sets: ${playerSetsWon}, Opp Sets: ${opponentSetsWon}`);
+                //console.log(`21 Player Sets: ${playerSetsWon}, Opp Sets: ${opponentSetsWon}`);
                 break;
             } else if (opponentScore >= 21 && (opponentScore - playerScore >= 2)) {
                 opponentSetsWon++;
-                console.log(`21 Player Sets: ${playerSetsWon}, Opp Sets: ${opponentSetsWon}`);
+                //console.log(`21 Player Sets: ${playerSetsWon}, Opp Sets: ${opponentSetsWon}`);
                 break;
             } else if (playerScore == 30 && opponentScore == 29) {
                 playerSetsWon++;
@@ -152,24 +190,66 @@ const simMatch = async () => {
 
         }
     }
-    console.log(`Winner: ${playerSetsWon > opponentSetsWon ? player.Name : opponent.Name}`);
-    setPlayerWon(playerSetsWon > opponentSetsWon ? player : opponent);
-    setIsOpen(true);
+    //console.log(`Winner: ${playerSetsWon > opponentSetsWon ? player.Name : opponent.Name}`);
+    /*if (isPlayer) {
+        setPlayerWon(playerSetsWon > opponentSetsWon ? players[0] : players[1]);
+        setIsOpen(true);
+    }*/
+
+    return (playerSetsWon > opponentSetsWon ? players[0] : players[1])
+}
+
+const simTournament = async () => {
+    let remainingPlayers = [...allPlayers];
+    for (let i = 0; i < 4; i++) {
+        if (remainingPlayers.includes(selected)) {
+            setRound(i);
+        }
+        //console.log(`Remaining Players: ${remainingPlayers.length}`);
+        const roundDraw = [...remainingPlayers.sort(() => 0.5 - Math.random())];
+        //console.log(`${rounds[i]}`);
+        //console.log(`${JSON.stringify(roundDraw)}`);
+        remainingPlayers.splice(0, remainingPlayers.length);
+
+        for (let j = 0; j < roundDraw.length; j += 2) {
+            const matchPlayers = [roundDraw[j], roundDraw[j+1]]
+            const winner = await simMatch(matchPlayers);
+            //console.log(`Winner: ${winner.Name}`);
+
+            if (matchPlayers.includes(selected)) {
+                if (winner !== selected) {
+                    setPlayerWon(false);
+                    setIsOpen(true);
+                }
+            }
+
+            remainingPlayers.push(winner);
+        }
+    }
+
+    if (remainingPlayers.find(a => a.Name == params.player)) {
+        setPlayerWon(true);
+        setIsOpen(true);
+    }
 }
 
 const handleMatch = () => {
-    simMatch();
+    simTournament();
 }
 
 useEffect(() => {
     fetch('/players.json')
     .then(response => response.json())
     .then(data => {
-        setPlayer(data.find(a => a.Name = params.player));
-        setRemainingPlayers(data.filter(a => a.Name != params.player));
-        getOpponent(data.filter(a => a.Name != params.player));
+        setSelected(data.find(a => a.Name == params.player));
+        setPlayer(data.find(a => a.Name == params.player));
+        setAllPlayers(data);
+        //setRemainingPlayers(data.filter(a => a.Name != params.player));
+        getOpponent(data.filter(a => a.Name !== params.player));
     })
     .finally(setLoading(false));
+
+    //simTournament();
 }, [])
 
 if (loading) {
@@ -183,12 +263,13 @@ if (loading) {
             {/*console.log(`Opponent: ${JSON.stringify(opponent)}`)*/}
             <div className="flex flex-col">
                 <h2 className="text-[#f0eee9] mb-2">Tournament</h2>
+                <h2 className="text-[#f0eee9] mb-2">{rounds[round]}</h2>
                 <div className="w-md h-[10rem] bg-gray-400 rounded-2xl border-1 border-gray-600">
                     <div className="flex p-2 justify-between">
                         <div className="flex">
                             <p className="text-[#f0eee9] font-bold mr-2">{player?.Overall}</p>
                             <p className="text-[#f0eee9] mr-2">{player?.Name}</p>
-                            <p className="text-gray-700">You</p>
+                            {params.player === player?.Name ? <p className="text-gray-700">You</p> : <></>}
                         </div>
                         <div className="flex">
                             <div className={`w-[4rem] h-[4rem] bg-[#0f1111] ${playerSet1Score >= 21 && (playerSet1Score - opponentSet1Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-red-500 text-[#f0eee9]`} rounded-xl text-center mr-1`}>{playerSet1Score}</div>
@@ -201,6 +282,7 @@ if (loading) {
                         <div className="flex">
                             <p className="text-[#f0eee9] font-bold mr-2">{opponent?.Overall}</p>
                             <p className="text-[#f0eee9] mr-2">{opponent?.Name}</p>
+                            {params.player === opponent?.Name ? <p className="text-gray-700">You</p> : <></>}
                         </div>
                         <div className="flex">
                             <div className={`w-[4rem] h-[4rem] bg-[#0f1111] ${opponentSet1Score >= 21 && (opponentSet1Score - playerSet1Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-red-500 text-[#f0eee9]`} rounded-xl text-center mr-1`}>{opponentSet1Score/*opponentScore[0]*/}</div>
@@ -215,14 +297,10 @@ if (loading) {
             <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleMatch}>Start Game</button>
             
             <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
-                {playerWon == player ? 
+                {playerWon ? 
                     <p className="text-lime-400 font-bold text-center">You Won</p>
                 :
-                    <>
-                    {playerWon == opponent ?
-                        <p className="text-red-400 font-bold text-center">You Lost</p>
-                    : <></> }
-                    </>
+                    <p className="text-red-400 font-bold text-center">You Lost</p>
                 }
             </Modal>
         </div>
