@@ -7,12 +7,15 @@ const [players, setPlayers] = useState([]);
 const [clicked, setClicked] =  useState(false);
 const [selPlayer, setSelPlayer] = useState();
 const [remainingPlayers, setRemainingPlayers] = useState([]);
+const [remainingEvents, setRemainingEvents] = useState(["Men's Singles", "Women's Doubles", "Men's Doubles", "Women's Doubles", "Mixed Doubles"]);
+const [showEvents, setShowEvents] = useState(false);
+const [loading, setLoading] = useState(true);
 const navigate = useNavigate();
 
 const generatePlayers = () => {
     const allPlayers = []
 
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 100; i++) {
         let stats = generatePlayerStats();
         const player = {
             Name: `Player ${i+1}`,
@@ -69,22 +72,38 @@ const calculateOverall = (stats) => {
 }
 
 const handleSelectPlayer = (player) => {
-    setSelPlayer(player);
+    /*setSelPlayer(player);
     setClicked(false);
-    setRemainingPlayers(players.filter(a => a.Name != player.Name));
+    setRemainingPlayers(players.filter(a => a.Name != player.Name));*/
+    setShowEvents(true);
+}
+
+function listEvents() {
+    return (
+        <div className="flex justify-between p-1">
+            {remainingEvents.map(event => 
+                <div key={event} className="bg-cyan-700 hover:bg-cyan-800 border-1 max-w-[5rem] border-cyan-900 p-1 rounded-md">
+                    <p className="text-[#f0eee9] text-xs hover:cursor-pointer mr-1">{event}</p>
+                </div>
+            )}
+        </div>
+    )
 }
 
 function listPlayers() {
-    const randomisePlayers = players.sort(() => Math.random() - .5)
-    const randomPlayers = randomisePlayers.slice(0, 5)
+    const randomisePlayers = [...players.sort(() => Math.random() - .5)];
+    const randomPlayers = [...randomisePlayers.slice(0, 5)];
 
     return (
         <div className="grid gap-1">
             {randomPlayers.map(player => 
-                <div key={player.Name} className="flex bg-red-700 hover:bg-red-900 p-1 rounded-md" onClick={() => handleSelectPlayer(player)}>
-                    <p className="text-[#f0eee9] mr-3">{player.Name}</p>
-                    <p className="text-[#f0eee9]">{player.Overall}</p>
+                <div key={player.Name} className="flex flex-col bg-red-700 hover:bg-red-900 p-1 rounded-md" onClick={() => handleSelectPlayer(player)}>
+                    <div className="flex">
+                        <p className="text-[#f0eee9] mr-3">{player.Name}</p>
+                        <p className="text-[#f0eee9]">{player.Overall}</p>
+                    </div>
                     {/*console.log(player)*/}
+                    {showEvents && listEvents()}
                 </div>
             )}
         </div>
@@ -92,12 +111,24 @@ function listPlayers() {
 }
 
 useEffect(() => {
-    generatePlayers();
-}, []) 
+    //generatePlayers();
+    fetch('/players.json')
+    .then(response => response.json())
+    .then(data => {
+        setPlayers(data);
+    })
+    .finally(setLoading(false));
+}, [])
+
+if (loading) {
+    return (
+        <div className="h-100dvh w-screen bg-[#0f1111] text-[#f0eee9]">Loading...</div>
+    )
+}
 
     return(
         <div className="h-100dvh w-screen bg-[#0f1111]">
-            {console.log(players)}
+            {/*console.log(players)*/}
             <div className="flex p-[10rem] justify-center">
                 <div className="basis-1/2">
                     <h2 className="text-[#f0eee9] font-bold mb-2">Your Team</h2>
@@ -110,6 +141,56 @@ useEffect(() => {
                             </div>
                         </div>
                     </div>
+
+                    <div className="w-[10rem] bg-gray-900 h-[8rem] border-2 border-zinc-500 rounded-lg">
+                        <p className="text-[#f0eee9]">Women's Singles</p>
+                        <div className="border-1 border-zinc-500"/>
+                        <div className="p-4 justify-center">
+                            <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
+                                <p className="text-gray-400 text-center">W</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="w-[16rem] bg-gray-900 h-[8rem] border-2 border-zinc-500 rounded-lg">
+                        <p className="text-[#f0eee9]">Men's Doubles</p>
+                        <div className="border-1 border-zinc-500"/>
+                        <div className="flex justify-between p-4">
+                            <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
+                                <p className="text-gray-400 text-center">M</p>
+                            </div>
+                            <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
+                                <p className="text-gray-400 text-center">M</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="w-[16rem] bg-gray-900 h-[8rem] border-2 border-zinc-500 rounded-lg">
+                        <p className="text-[#f0eee9]">Women's Doubles</p>
+                        <div className="border-1 border-zinc-500"/>
+                        <div className="flex justify-between p-4">
+                            <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
+                                <p className="text-gray-400 text-center">W</p>
+                            </div>
+                            <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
+                                <p className="text-gray-400 text-center">W</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="w-[16rem] bg-gray-900 h-[8rem] border-2 border-zinc-500 rounded-lg">
+                        <p className="text-[#f0eee9]">Mixed Doubles</p>
+                        <div className="border-1 border-zinc-500"/>
+                        <div className="flex justify-between p-4">
+                            <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
+                                <p className="text-gray-400 text-center">M</p>
+                            </div>
+                            <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
+                                <p className="text-gray-400 text-center">W</p>
+                            </div>
+                        </div>
+                    </div>
+
                     {selPlayer != null ? <div className="text-[#f0eee9]">You selected {selPlayer.Name}</div> : <></>}
                 </div>
                 <div className="basis-1/2">
