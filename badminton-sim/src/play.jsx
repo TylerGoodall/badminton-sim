@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Player from "./components/player";
 
 function Play(){
 const [event, setEvent] = useState("");
@@ -12,15 +13,27 @@ const [showEvents, setShowEvents] = useState(false);
 const [loading, setLoading] = useState(true);
 const navigate = useNavigate();
 
+const [selected, setSelected] = useState({
+    MS: "M",
+    WS: "W",
+    MD: ["M", "M"],
+    WD: ["W", "W"],
+    XD: ["M", "W"]
+});
+
 const generatePlayers = () => {
     const allPlayers = []
 
     for (let i = 0; i < 100; i++) {
         let stats = generatePlayerStats();
+        const gender = Math.floor(Math.random() * 2);
+
         const player = {
             Name: `Player ${i+1}`,
             Stats: stats,
             Overall: calculateOverall(stats),
+            Gender: gender == 0 ? "M" : "W",
+            Events: gender == 0 ? ["MS", "MD", "XD"] : ["WS", "WD", "XD"]
         }
         allPlayers.push(player)
         //console.log(player);
@@ -71,17 +84,70 @@ const calculateOverall = (stats) => {
     return Math.floor((count / 24) * 5)
 }
 
-const handleSelectPlayer = (player) => {
+const handleSelectPlayer = (player, event) => {
     /*setSelPlayer(player);
     setClicked(false);
     setRemainingPlayers(players.filter(a => a.Name != player.Name));*/
-    setShowEvents(true);
+    //setShowEvents(true);
+    setSelPlayer(player);
+    setEvent(event);
+
+    if (event == "MS") {
+        setSelected({
+            ...selected,
+            MS : player.Name
+        });
+    } else if (event == "WS") {
+        setSelected({
+            ...selected,
+            WS : player.Name
+        });
+    } else if (event == "MD") {
+        if (selected.MD[0] == "M") {
+            setSelected({
+            ...selected,
+            MD : [player.Name, "M"]
+            });
+        } else {
+            setSelected({
+            ...selected,
+            MD : [selected.MD[0], player.Name]
+            });
+        }
+    } else if (event == "WD") {
+        if (selected.WD[0] == "W") {
+            setSelected({
+            ...selected,
+            WD : [player.Name, "W"]
+            });
+        } else {
+            setSelected({
+            ...selected,
+            WD : [selected.WD[0], player.Name]
+            });
+        }
+    } else if (event == "XD") {
+        if (player.Gender == "M") {
+            setSelected({
+            ...selected,
+            XD : [player.Name, "W"]
+            });
+        } else {
+            setSelected({
+            ...selected,
+            XD : [selected.XD[0], player.Name]
+            });
+        }
+    }
+
+    console.log(`Selected Player: ${player.Name}, Event: ${event}`);
+    console.log(`Object: ${JSON.stringify(selected)}`);
 }
 
-function listEvents() {
+function listEvents(player) {
     return (
-        <div className="flex justify-between p-1">
-            {remainingEvents.map(event => 
+        <div className="flex wrap justify-between p-1">
+            {player.Events.map(event => 
                 <div key={event} className="bg-cyan-700 hover:bg-cyan-800 border-1 max-w-[5rem] border-cyan-900 p-1 rounded-md">
                     <p className="text-[#f0eee9] text-xs hover:cursor-pointer mr-1">{event}</p>
                 </div>
@@ -97,14 +163,23 @@ function listPlayers() {
     return (
         <div className="grid gap-1">
             {randomPlayers.map(player => 
-                <div key={player.Name} className="flex flex-col bg-red-700 hover:bg-red-900 p-1 rounded-md" onClick={() => handleSelectPlayer(player)}>
-                    <div className="flex">
-                        <p className="text-[#f0eee9] mr-3">{player.Name}</p>
-                        <p className="text-[#f0eee9]">{player.Overall}</p>
+                <Player player={player} handleSelectPlayer={handleSelectPlayer}/>
+                /*<div key={player.Name} className="flex flex-col bg-red-700 hover:bg-red-900 p-1 rounded-md" onClick={() => handleSelectPlayer(player)}>
+                    <div className="flex justify-between">
+                        <div className="flex gap-1">
+                            <p className="rounded-md bg-lime-700 p-2 h-[2rem] text-[#f0eee9]">{player.Overall}</p>
+                            <p className="text-[#f0eee9]">{player.Name}</p>
+                            <p className="text-gray-700">{player.Gender == "M" ? "Man" : "Woman"}</p>
+                        </div>
+                        <div className="flex">
+                            {player.Events.map(event => 
+                                <div className="rounded-md border-1 border-purple-600 text-xs text-purple-600 p-1 bg-[#0f1111] h-[1.75rem]">{event}</div>
+                            )}
+                        </div>
                     </div>
-                    {/*console.log(player)*/}
-                    {showEvents && listEvents()}
-                </div>
+                    {/*console.log(player)*/
+                    /*showEvents && listEvents(player)
+                </div>*/
             )}
         </div>
     )
@@ -112,6 +187,7 @@ function listPlayers() {
 
 useEffect(() => {
     //generatePlayers();
+    //setLoading(false);
     fetch('/players.json')
     .then(response => response.json())
     .then(data => {
@@ -129,6 +205,7 @@ if (loading) {
     return(
         <div className="h-100dvh w-screen bg-[#0f1111]">
             {/*console.log(players)*/}
+            {console.log(`Selected: ${JSON.stringify(selected)}`)}
             <div className="flex p-[10rem] justify-center">
                 <div className="basis-1/2">
                     <h2 className="text-[#f0eee9] font-bold mb-2">Your Team</h2>
@@ -137,7 +214,7 @@ if (loading) {
                         <div className="border-1 border-zinc-500"/>
                         <div className="p-4 justify-center">
                             <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
-                                <p className="text-gray-400 text-center">M</p>
+                                <p className="text-gray-400 text-center">{selected.MS}</p>
                             </div>
                         </div>
                     </div>
@@ -147,7 +224,7 @@ if (loading) {
                         <div className="border-1 border-zinc-500"/>
                         <div className="p-4 justify-center">
                             <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
-                                <p className="text-gray-400 text-center">W</p>
+                                <p className="text-gray-400 text-center">{selected.WS}</p>
                             </div>
                         </div>
                     </div>
@@ -157,10 +234,10 @@ if (loading) {
                         <div className="border-1 border-zinc-500"/>
                         <div className="flex justify-between p-4">
                             <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
-                                <p className="text-gray-400 text-center">M</p>
+                                <p className="text-gray-400 text-center">{selected.MD[0]}</p>
                             </div>
                             <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
-                                <p className="text-gray-400 text-center">M</p>
+                                <p className="text-gray-400 text-center">{selected.MD[1]}</p>
                             </div>
                         </div>
                     </div>
@@ -170,10 +247,10 @@ if (loading) {
                         <div className="border-1 border-zinc-500"/>
                         <div className="flex justify-between p-4">
                             <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
-                                <p className="text-gray-400 text-center">W</p>
+                                <p className="text-gray-400 text-center">{selected.WD[0]}</p>
                             </div>
                             <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
-                                <p className="text-gray-400 text-center">W</p>
+                                <p className="text-gray-400 text-center">{selected.WD[1]}</p>
                             </div>
                         </div>
                     </div>
@@ -183,10 +260,10 @@ if (loading) {
                         <div className="border-1 border-zinc-500"/>
                         <div className="flex justify-between p-4">
                             <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
-                                <p className="text-gray-400 text-center">M</p>
+                                <p className="text-gray-400 text-center">{selected.XD[0]}</p>
                             </div>
                             <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
-                                <p className="text-gray-400 text-center">W</p>
+                                <p className="text-gray-400 text-center">{selected.XD[1]}</p>
                             </div>
                         </div>
                     </div>
