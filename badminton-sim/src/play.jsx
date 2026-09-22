@@ -8,7 +8,7 @@ const [players, setPlayers] = useState([]);
 const [clicked, setClicked] =  useState(false);
 const [selPlayer, setSelPlayer] = useState();
 const [remainingPlayers, setRemainingPlayers] = useState([]);
-const [remainingEvents, setRemainingEvents] = useState(["Men's Singles", "Women's Doubles", "Men's Doubles", "Women's Doubles", "Mixed Doubles"]);
+//const [remainingEvents, setRemainingEvents] = useState(["Men's Singles", "Women's Doubles", "Men's Doubles", "Women's Doubles", "Mixed Doubles"]);
 const [showEvents, setShowEvents] = useState(false);
 const [loading, setLoading] = useState(true);
 const navigate = useNavigate();
@@ -20,6 +20,15 @@ const [selected, setSelected] = useState({
     WD: ["W", "W"],
     XD: ["M", "W"]
 });
+
+const [remainingEvents, setRemainingEvents] = useState([
+    {Event: "MS", Gender: "M"},
+    {Event: "WS", Gender: "W"},
+    {Event: "MD", Gender: "M"},
+    {Event: "WD", Gender: "W"},
+    {Event: "XD", Gender: "M"},
+    {Event: "XD", Gender: "W"},
+]);
 
 const generatePlayers = () => {
     const allPlayers = []
@@ -92,6 +101,21 @@ const handleSelectPlayer = (player, event) => {
     setSelPlayer(player);
     setEvent(event);
 
+    //let arr = remainingEvents.filter(a => !(a.Event === event && a.Gender === player.Gender));
+    //console.log(`events left: ${JSON.stringify(arr)}`);
+
+    /*remainingEvents.forEach(element => {
+        console.log(`Event: ${element.Event}, Gender: ${element.Gender}`);
+        console.log(`Event: ${event}, Gender: ${player.Gender}`);
+        if (!(element.Event === event && element.Gender === player.Gender)) {
+            console.log(`not selected`);
+        } else {
+            console.log(`selected`);
+        }
+    });*/
+
+    setRemainingEvents(remainingEvents.filter(a => !(a.Event === event && a.Gender === player.Gender)));
+
     if (event == "MS") {
         setSelected({
             ...selected,
@@ -163,7 +187,7 @@ function listPlayers() {
     return (
         <div className="grid gap-1">
             {randomPlayers.map(player => 
-                <Player player={player} handleSelectPlayer={handleSelectPlayer}/>
+                <Player player={player} handleSelectPlayer={handleSelectPlayer} remainingEvents={remainingEvents}/>
                 /*<div key={player.Name} className="flex flex-col bg-red-700 hover:bg-red-900 p-1 rounded-md" onClick={() => handleSelectPlayer(player)}>
                     <div className="flex justify-between">
                         <div className="flex gap-1">
