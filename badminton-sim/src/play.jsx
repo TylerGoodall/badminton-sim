@@ -3,13 +3,15 @@ import { useNavigate } from "react-router-dom";
 import Player from "./components/player";
 
 function Play(){
-const [event, setEvent] = useState("");
+const [event, setEvent] = useState({Event: "", Gender: ""});
 const [players, setPlayers] = useState([]);
 const [clicked, setClicked] =  useState(false);
+const [showSpin, setShowSpin] = useState(true);
+const [selPlayers, setSelPlayers] = useState(0);
 const [selPlayer, setSelPlayer] = useState();
 const [remainingPlayers, setRemainingPlayers] = useState([]);
 //const [remainingEvents, setRemainingEvents] = useState(["Men's Singles", "Women's Doubles", "Men's Doubles", "Women's Doubles", "Mixed Doubles"]);
-const [showEvents, setShowEvents] = useState(false);
+//const [showEvents, setShowEvents] = useState(false);
 const [loading, setLoading] = useState(true);
 const navigate = useNavigate();
 
@@ -21,6 +23,18 @@ const [selected, setSelected] = useState({
     XD: ["M", "W"]
 });
 
+const genders = {
+    "M": "Man",
+    "W": "Woman"
+}
+
+const events = {
+    "MS": "Men's Singles",
+    "WS": "Women's Singles",
+    "MD": "Men's Doubles",
+    "WD": "Women's Doubles",
+    "XD": "Mixed Doubles"
+};
 const [remainingEvents, setRemainingEvents] = useState([
     {Event: "MS", Gender: "M"},
     {Event: "WS", Gender: "W"},
@@ -29,6 +43,8 @@ const [remainingEvents, setRemainingEvents] = useState([
     {Event: "XD", Gender: "M"},
     {Event: "XD", Gender: "W"},
 ]);
+
+const delay = (ms) => { return new Promise(resolve => setTimeout(resolve, ms))} 
 
 const generatePlayers = () => {
     const allPlayers = []
@@ -99,6 +115,7 @@ const handleSelectPlayer = (player, event) => {
     setRemainingPlayers(players.filter(a => a.Name != player.Name));*/
     //setShowEvents(true);
     setSelPlayer(player);
+    setSelPlayers(selPlayers + 1);
     setEvent(event);
 
     //let arr = remainingEvents.filter(a => !(a.Event === event && a.Gender === player.Gender));
@@ -114,7 +131,10 @@ const handleSelectPlayer = (player, event) => {
         }
     });*/
 
-    setRemainingEvents(remainingEvents.filter(a => !(a.Event === event && a.Gender === player.Gender)));
+    if (event === "MS" || event === "WS" || event === "XD") {
+        setRemainingEvents(remainingEvents.filter(a => !(a.Event === event && a.Gender === player.Gender)));
+    }
+    setRemainingPlayers(remainingPlayers.filter(a => a.Name !== player.Name));
 
     if (event == "MS") {
         setSelected({
@@ -137,6 +157,7 @@ const handleSelectPlayer = (player, event) => {
             ...selected,
             MD : [selected.MD[0], player.Name]
             });
+            setRemainingEvents(remainingEvents.filter(a => !(a.Event === event && a.Gender === player.Gender)));
         }
     } else if (event == "WD") {
         if (selected.WD[0] == "W") {
@@ -149,21 +170,37 @@ const handleSelectPlayer = (player, event) => {
             ...selected,
             WD : [selected.WD[0], player.Name]
             });
+            setRemainingEvents(remainingEvents.filter(a => !(a.Event === event && a.Gender === player.Gender)));
         }
     } else if (event == "XD") {
         if (player.Gender == "M") {
-            setSelected({
-            ...selected,
-            XD : [player.Name, "W"]
-            });
+            if (selected.XD[1] === "W") {
+                setSelected({
+                ...selected,
+                XD : [player.Name, "W"]
+                });
+            } else {
+                setSelected({
+                ...selected,
+                XD : [player.Name, selected.XD[1]]
+                });
+            }
         } else {
-            setSelected({
-            ...selected,
-            XD : [selected.XD[0], player.Name]
-            });
+            if (selected.XD[0] === "M") {
+                setSelected({
+                ...selected,
+                XD : ["M", player.Name]
+                });
+            } else {
+                setSelected({
+                ...selected,
+                XD : [selected.XD[0], player.Name]
+                });
+            }
         }
     }
 
+    setShowSpin(true);
     console.log(`Selected Player: ${player.Name}, Event: ${event}`);
     console.log(`Object: ${JSON.stringify(selected)}`);
 }
@@ -181,7 +218,9 @@ function listEvents(player) {
 }
 
 function listPlayers() {
-    const randomisePlayers = [...players.sort(() => Math.random() - .5)];
+    const filteredPlayers = [...remainingPlayers.filter(a => a.Gender === event.Gender)];
+    console.log(`filtered players left: ${JSON.stringify(filteredPlayers)}`)
+    const randomisePlayers = [...filteredPlayers.sort(() => Math.random() - .5)];
     const randomPlayers = [...randomisePlayers.slice(0, 5)];
 
     return (
@@ -209,6 +248,15 @@ function listPlayers() {
     )
 }
 
+const handleSpin = async () => {
+    setShowSpin(false);
+    const randomEvent = Math.floor(Math.random() * remainingEvents.length);
+    console.log(`Spun event: ${randomEvent}, ${JSON.stringify(remainingEvents[randomEvent])}`)
+    setEvent(remainingEvents[randomEvent]);
+    await delay(150);
+    setClicked(true);
+}
+
 useEffect(() => {
     //generatePlayers();
     //setLoading(false);
@@ -216,6 +264,7 @@ useEffect(() => {
     .then(response => response.json())
     .then(data => {
         setPlayers(data);
+        setRemainingPlayers(data);
     })
     .finally(setLoading(false));
 }, [])
@@ -295,23 +344,23 @@ if (loading) {
                     {selPlayer != null ? <div className="text-[#f0eee9]">You selected {selPlayer.Name}</div> : <></>}
                 </div>
                 <div className="basis-1/2">
-                    <div className="flex flex-col">
+                    {selPlayers !== 8 && <div className="flex flex-col">
                         <div className="flex flex-col">
                             <div className="flex basis-1/2 mb-2">
                                 <p className="text-gray-100 mr-28">Event</p>
                                 <p className="text-gray-100">Gender</p>
                             </div>
                             <div className="flex basis-1/2 mb-2">
-                                <p className="w-[8rem] border-2 border-gray-400 bg-gray-200 rounded-lg text-[#0f1111] p-0.5 text-center mr-5">Men's Singles</p>
-                                <p className="w-[5rem] border-2 border-gray-400 bg-gray-200 rounded-lg text-[#0f1111] p-0.5 text-center">Man</p>
+                                <p className="w-[9rem] h-[2rem] border-2 border-gray-400 bg-gray-200 rounded-lg text-md text-[#0f1111] p-0.5 text-center mr-5">{events[event?.Event]}</p>
+                                <p className="w-[5rem] h-[2rem] border-2 border-gray-400 bg-gray-200 rounded-lg text-[#0f1111] p-0.5 text-center">{genders[event?.Gender]}</p>
                             </div>
                         </div>
                         <div className="flex w-[14rem] justify-center">
-                            <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={() => setClicked(true)}>Spin</button>
+                            {showSpin && <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleSpin}>Spin</button>}
                         </div>
-                    </div>
+                    </div>}
                     {clicked ? listPlayers() : <></>}
-                    {selPlayer != null ? <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={() => navigate(`/tournament/${selPlayer.Name}`)}>Start Tournament</button> : <></>}
+                    {selPlayers === 8 ? <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={() => navigate(`/tournament/${selPlayer.Name}`)}>Start Tournament</button> : <></>}
                 </div>
             </div>
         </div>

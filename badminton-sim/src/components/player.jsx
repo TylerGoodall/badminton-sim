@@ -8,7 +8,7 @@ const events = {
     "MD": "Men's Doubles",
     "WD": "Women's Doubles",
     "XD": "Mixed Doubles"
-}
+};
 const [eventSelection, setEventSelection] = useState();
 
 const handleClick = () => {
