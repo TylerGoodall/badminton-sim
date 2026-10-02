@@ -360,7 +360,7 @@ if (loading) {
                         </div>
                     </div>}
                     {clicked ? listPlayers() : <></>}
-                    {selPlayers === 8 ? <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={() => navigate(`/tournament/${selPlayer.Name}`)}>Start Tournament</button> : <></>}
+                    {selPlayers === 8 ? <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={() => navigate(`/tournament/${JSON.stringify(selected)}`)}>Start Tournament</button> : <></>}
                 </div>
             </div>
         </div>

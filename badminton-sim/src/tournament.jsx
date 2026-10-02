@@ -20,12 +20,21 @@ function Tournament() {
 const params = useParams();
 const [isOpen, setIsOpen] = useState(false);
 const [selected, setSelected] = useState();
+const [currentPlayer, setCurrentPlayer] = useState();
 const [player, setPlayer] = useState();
 const [allPlayers, setAllPlayers] = useState([]);
 const [loading, setLoading] = useState(true);
 const [opponent, setOpponent] = useState();
 const rounds = ["Round of 16", "Quarter-Final", "Semi-Final", "Final"];
 const [round, setRound] = useState(0);
+const events = {
+    "MS": "Men's Singles",
+    "WS": "Women's Singles",
+    "MD": "Men's Doubles",
+    "WD": "Women's Doubles",
+    "XD": "Mixed Doubles"
+};
+const [event, setEvent] = useState("MS");
 
 const [playerSet1Score, setPlayerSet1Score] = useState();
 const [playerSet2Score, setPlayerSet2Score] = useState();
@@ -54,7 +63,7 @@ const resetScoreboard = () => {
 
 const calcWinProb = (players) => {
     let playerProb = 0.5;
-
+    
     for (const stat of Object.keys(players[0].Stats)) {
         if (players[0].Stats[stat] > players[1].Stats[stat]) {
             playerProb += 0.01
@@ -100,10 +109,10 @@ const handleOpponentSetScoreUpdate = (set, newScore) => {
 }
 
 const simMatch = async (players) => {
-    let isPlayer = false; 
-
-    if (players.includes(selected)) {
-        //console.log(`YOUR SELECTED PLAYER IS PLAYING`);
+    let isPlayer = false;
+    //console.log(`match players: ${JSON.stringify(players)}`);
+    if (players.includes(allPlayers.find(a => a.Name === selected[event]))) {
+        console.log(`YOUR SELECTED PLAYER IS PLAYING`);
         isPlayer = true;
         setPlayer(players[0]);
         setOpponent(players[1]);
@@ -199,25 +208,28 @@ const simMatch = async (players) => {
     return (playerSetsWon > opponentSetsWon ? players[0] : players[1])
 }
 
-const simTournament = async () => {
-    let remainingPlayers = [...allPlayers];
+const simTournament = async (players, opponents) => {
+    //let remainingPlayers = [...allPlayers];
+    let remainingPlayers = opponents.concat(players);
+
     for (let i = 0; i < 4; i++) {
-        if (remainingPlayers.includes(selected)) {
+        if (remainingPlayers.includes(players)) {
             setRound(i);
         }
-        //console.log(`Remaining Players: ${remainingPlayers.length}`);
+        console.log(`Remaining Players: ${remainingPlayers.length}`);
         const roundDraw = [...remainingPlayers.sort(() => 0.5 - Math.random())];
-        //console.log(`${rounds[i]}`);
-        //console.log(`${JSON.stringify(roundDraw)}`);
+        console.log(`${rounds[i]}`);
+        //console.log(`${rounds[round]} Draw: ${JSON.stringify(roundDraw)}`);
         remainingPlayers.splice(0, remainingPlayers.length);
 
         for (let j = 0; j < roundDraw.length; j += 2) {
             const matchPlayers = [roundDraw[j], roundDraw[j+1]]
             const winner = await simMatch(matchPlayers);
-            //console.log(`Winner: ${winner.Name}`);
+            console.log(`Match ${j/2}: ${matchPlayers[0].Name} - ${matchPlayers[1].Name}`)
+            console.log(`Winner: ${winner.Name}`);
 
-            if (matchPlayers.includes(selected)) {
-                if (winner !== selected) {
+            if (matchPlayers.includes(players)) {
+                if (winner !== players) {
                     setPlayerWon(false);
                     setIsOpen(true);
                 }
@@ -227,25 +239,35 @@ const simTournament = async () => {
         }
     }
 
-    if (remainingPlayers.find(a => a.Name == params.player)) {
+    if (remainingPlayers.find(a => a.Name == selected[event])) {
         setPlayerWon(true);
         setIsOpen(true);
     }
 }
 
-const handleMatch = () => {
-    simTournament();
+const handleEvent = () => {
+    const allEvents = ["MS", "WS", "MD", "WD", "XD"];
+    for (let i = 0; i < 1; i++) {
+        setEvent(allEvents[i]);
+        console.log(`Event ${events[allEvents[i]]} players: ${selected[allEvents[i]]}`);
+        const players = allPlayers.find(a => a.Name === selected[allEvents[i]]);
+        setCurrentPlayer(players);
+        const opponents = [...allPlayers.filter(a => a.Name !== players.Name).slice(0, 15)];
+        simTournament(players, opponents);
+    }
+    //simTournament();
 }
 
 useEffect(() => {
+    setSelected(JSON.parse(params.player));
     fetch('/players.json')
     .then(response => response.json())
     .then(data => {
-        setSelected(data.find(a => a.Name == params.player));
-        setPlayer(data.find(a => a.Name == params.player));
+        //setSelected(data.find(a => a.Name == params.player));
+        //setPlayer(data.find(a => a.Name == params.player));
         setAllPlayers(data);
         //setRemainingPlayers(data.filter(a => a.Name != params.player));
-        getOpponent(data.filter(a => a.Name !== params.player));
+        //getOpponent(data.filter(a => a.Name !== params.player));
     })
     .finally(setLoading(false));
 
@@ -260,16 +282,16 @@ if (loading) {
 
     return (
         <div className="h-100dvh w-screen bg-[#0f1111]">
-            {/*console.log(`Opponent: ${JSON.stringify(opponent)}`)*/}
+            {/*console.log(`Selected: ${JSON.stringify(selected)}`)*/}
             <div className="flex flex-col">
-                <h2 className="text-[#f0eee9] mb-2">Tournament</h2>
+                <h2 className="text-[#f0eee9] mb-2">{events[event]}</h2>
                 <h2 className="text-[#f0eee9] mb-2">{rounds[round]}</h2>
                 <div className="w-md h-[10rem] bg-gray-400 rounded-2xl border-1 border-gray-600">
                     <div className="flex p-2 justify-between">
                         <div className="flex">
                             <p className="text-[#f0eee9] font-bold mr-2">{player?.Overall}</p>
                             <p className="text-[#f0eee9] mr-2">{player?.Name}</p>
-                            {params.player === player?.Name ? <p className="text-gray-700">You</p> : <></>}
+                            {selected[event] === player?.Name ? <p className="text-gray-700">You</p> : <></>}
                         </div>
                         <div className="flex">
                             <div className={`w-[4rem] h-[4rem] bg-[#0f1111] ${playerSet1Score >= 21 && (playerSet1Score - opponentSet1Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-red-500 text-[#f0eee9]`} rounded-xl text-center mr-1`}>{playerSet1Score}</div>
@@ -282,7 +304,7 @@ if (loading) {
                         <div className="flex">
                             <p className="text-[#f0eee9] font-bold mr-2">{opponent?.Overall}</p>
                             <p className="text-[#f0eee9] mr-2">{opponent?.Name}</p>
-                            {params.player === opponent?.Name ? <p className="text-gray-700">You</p> : <></>}
+                            {selected[event] === opponent?.Name ? <p className="text-gray-700">You</p> : <></>}
                         </div>
                         <div className="flex">
                             <div className={`w-[4rem] h-[4rem] bg-[#0f1111] ${opponentSet1Score >= 21 && (opponentSet1Score - playerSet1Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-red-500 text-[#f0eee9]`} rounded-xl text-center mr-1`}>{opponentSet1Score/*opponentScore[0]*/}</div>
@@ -294,7 +316,7 @@ if (loading) {
             </div>
             <p className="text-[#f0eee9] mb-2">You Selected {player?.Name}</p>
             <p className="text-[#f0eee9]">Your opponent is {opponent?.Name}</p>
-            <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleMatch}>Start Game</button>
+            <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleEvent}>Start Game</button>
             
             <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
                 {playerWon ? 
