@@ -108,10 +108,11 @@ const handleOpponentSetScoreUpdate = (set, newScore) => {
     //console.log(`New Opp Score: ${newScore}`);
 }
 
-const simMatch = async (players) => {
+const simMatch = async (players, currentPlayer) => {
     let isPlayer = false;
     //console.log(`match players: ${JSON.stringify(players)}`);
-    if (players.includes(allPlayers.find(a => a.Name === selected[event]))) {
+    console.log(`include player ${selected[event]} : ${players.includes(allPlayers.find(a => a.Name === selected[event]))}`);
+    if (players.includes(currentPlayer/*allPlayers.find(a => a.Name === selected[event])*/)) {
         console.log(`YOUR SELECTED PLAYER IS PLAYING`);
         isPlayer = true;
         setPlayer(players[0]);
@@ -224,7 +225,7 @@ const simTournament = async (players, opponents) => {
 
         for (let j = 0; j < roundDraw.length; j += 2) {
             const matchPlayers = [roundDraw[j], roundDraw[j+1]]
-            const winner = await simMatch(matchPlayers);
+            const winner = await simMatch(matchPlayers, players);
             console.log(`Match ${j/2}: ${matchPlayers[0].Name} - ${matchPlayers[1].Name}`)
             console.log(`Winner: ${winner.Name}`);
 
@@ -239,21 +240,32 @@ const simTournament = async (players, opponents) => {
         }
     }
 
-    if (remainingPlayers.find(a => a.Name == selected[event])) {
+    if (remainingPlayers.find(a => a.Name == players.Name)) {
         setPlayerWon(true);
         setIsOpen(true);
     }
 }
 
-const handleEvent = () => {
+const handleEvent = async () => {
     const allEvents = ["MS", "WS", "MD", "WD", "XD"];
-    for (let i = 0; i < 1; i++) {
+    let playersNotPlayed = [...allPlayers];
+    for (let i = 0; i < 2; i++) {
         setEvent(allEvents[i]);
         console.log(`Event ${events[allEvents[i]]} players: ${selected[allEvents[i]]}`);
         const players = allPlayers.find(a => a.Name === selected[allEvents[i]]);
         setCurrentPlayer(players);
-        const opponents = [...allPlayers.filter(a => a.Name !== players.Name).slice(0, 15)];
-        simTournament(players, opponents);
+        const opponents = [...playersNotPlayed.filter(a => a.Name !== players.Name && a.Gender === players.Gender).slice(0, 15)];
+        //console.log(`Opp: ${JSON.stringify(opponents)}`);
+        playersNotPlayed = playersNotPlayed.filter(a => !opponents.includes(a));
+        await simTournament(players, opponents);
+
+        let simNextEvent = false;
+        while (!simNextEvent) {
+            console.log(`modal open: ${isOpen}`);
+            if (!isOpen) {
+                simNextEvent = true;
+            }
+        }
     }
     //simTournament();
 }
