@@ -61,14 +61,71 @@ const resetScoreboard = () => {
     setOpponentSet3Score();
 }
 
+const calcTeamAvgStats = (players) => {
+    let avgStats = {
+        Serve: 0,
+        "Serve Return": 0,
+        Smash: 0,
+        Clear: 0,
+        "Drop Shot": 0,
+        Lift: 0,
+        "Net Shots": 0,
+        Drive: 0,
+        Defence: 0,
+        Forehand: 0,
+        Backhand: 0,
+        Bevel: 0,
+        Panhandle: 0,
+        "Shot Selection": 0,
+        Composure: 0,
+        Anticipation: 0,
+        Positioning: 0,
+        Motivation: 0,
+        Footwork: 0,
+        Stamina: 0,
+        Speed: 0,
+        Agility: 0,
+        Reflexes: 0,
+        "Natural Fitness": 0,
+    }
+
+    for (const stat of Object.keys(players[0].Stats)) {
+        avgStats[stat] = Math.floor((players[0].Stats[stat] + players[1].Stats[stat]) / 2)
+    }
+    return avgStats;
+}
+
 const calcWinProb = (players) => {
     let playerProb = 0.5;
     
-    for (const stat of Object.keys(players[0].Stats)) {
-        if (players[0].Stats[stat] > players[1].Stats[stat]) {
-            playerProb += 0.01
-        } else if (players[0].Stats[stat] < players[1].Stats[stat]) {
-            playerProb -= 0.01
+    if (players.flat().length > 2) {
+        if (players[0].length == 2) {
+            const avgStats = calcTeamAvgStats(players[0]);
+            for (const stat of Object.keys(players[1].Stats)) {
+                if (avgStats[stat] > players[1].Stats[stat]) {
+                    playerProb += 0.01
+                } else if (avgStats[stat] < players[1].Stats[stat]) {
+                    playerProb -= 0.01
+                }
+            }
+        } else {
+            const avgStats = calcTeamAvgStats(players[1]);
+            for (const stat of Object.keys(players[0].Stats)) {
+                if (players[0].Stats[stat] > avgStats[stat]) {
+                    playerProb += 0.01
+                } else if (players[0].Stats[stat] < avgStats[stat]) {
+                    playerProb -= 0.01
+                }
+            }
+        }
+        console.log(`doubles win prob: ${playerProb}`);
+    } else {
+        for (const stat of Object.keys(players[0].Stats)) {
+            if (players[0].Stats[stat] > players[1].Stats[stat]) {
+                playerProb += 0.01
+            } else if (players[0].Stats[stat] < players[1].Stats[stat]) {
+                playerProb -= 0.01
+            }
         }
     }
 
@@ -110,23 +167,38 @@ const handleOpponentSetScoreUpdate = (set, newScore) => {
 
 const simMatch = async (players, currentPlayer) => {
     let isPlayer = false;
-    //console.log(`match players: ${JSON.stringify(players)}`);
-    console.log(`include player ${currentPlayer.Name} : ${players.includes(currentPlayer)}`);
-    if (players.includes(currentPlayer/*allPlayers.find(a => a.Name === selected[event])*/)) {
-        console.log(`YOUR SELECTED PLAYER IS PLAYING`);
-        isPlayer = true;
-        setPlayer(players[0]);
-        setOpponent(players[1]);
-        resetScoreboard();
-        //setOpponent(players.filter(a => a.Name != player.Name));
-        /*if (players[0] === player) {
+
+    if (currentPlayer.length === 2) {
+        console.log(`include player ${currentPlayer[0].Name}/${currentPlayer[1].Name} : ${players.flat().includes(currentPlayer[0])}`);
+        if (players.flat().includes(currentPlayer[0])) {
+            console.log(`YOUR SELECTED PLAYER IS PLAYING`);
+            isPlayer = true;
+            if (players[0].length == 2) {
+                setPlayer({
+                    Overall: Math.floor((players[0][0].Overall + players[0][1].Overall) / 2),
+                    Name: `${players[0][1].Name},${players[0][0].Name}`
+                });
+                setOpponent(players[1]);
+            } else {
+                setPlayer(players[0]);
+                setOpponent({
+                    Overall: Math.floor((players[1][0].Overall + players[1][1].Overall) / 2),
+                    Name: `${players[1][1].Name},${players[1][0].Name}`
+                });
+            }
+            resetScoreboard();
+        }
+    } else {
+        console.log(`include player ${currentPlayer.Name} : ${players.includes(currentPlayer)}`);
+        if (players.includes(currentPlayer)) {
+            console.log(`YOUR SELECTED PLAYER IS PLAYING`);
+            isPlayer = true;
             setPlayer(players[0]);
             setOpponent(players[1]);
-        } else {
-            setPlayer(players[1]);
-            setOpponent(players[0]);
-        }*/
+            resetScoreboard();
+        }
     }
+
     
     const sets = 3;
     let playerSetsWon = 0;
@@ -153,13 +225,13 @@ const simMatch = async (players, currentPlayer) => {
                 if (server == 0) {
                     playerScore++;
                     if (isPlayer) {
-                        //await delay(200);
+                        await delay(200);
                         handlePlayerSetScoreUpdate(i, playerScore);
                     }
                 } else {
                     opponentScore++;
                     if (isPlayer) {
-                        //await delay(200);
+                        await delay(200);
                         handleOpponentSetScoreUpdate(i, opponentScore);
                     }
                 }
@@ -167,13 +239,13 @@ const simMatch = async (players, currentPlayer) => {
                 if (server == 0) {
                     playerScore++;
                     if (isPlayer) {
-                        //await delay(200);
+                        await delay(200);
                         handlePlayerSetScoreUpdate(i, playerScore);
                     }
                 } else {
                     opponentScore++;
                     if (isPlayer) {
-                        //await delay(200);
+                        await delay(200);
                         handleOpponentSetScoreUpdate(i, opponentScore);
                     }
                 }
@@ -218,8 +290,8 @@ const simTournament = async (players, opponents) => {
     } else {
         remainingPlayers = opponents.concat(players);
     }
-    console.log(`rem players: ${JSON.stringify(remainingPlayers)}`);
-    console.log(`players: ${JSON.stringify(players)}`);
+    //console.log(`rem players: ${JSON.stringify(remainingPlayers)}`);
+    //console.log(`players: ${JSON.stringify(players)}`);
     for (let i = 0; i < 4; i++) {
         if (players.length === 2) {
             console.log(`is player left: ${remainingPlayers.flat().includes(players[0])}`);
@@ -233,8 +305,8 @@ const simTournament = async (players, opponents) => {
         }
         console.log(`Remaining Players: ${remainingPlayers.length}`);
         const roundDraw = [...remainingPlayers.sort(() => 0.5 - Math.random())];
-        console.log(`${rounds[i]}`);
-        //console.log(`${rounds[round]} Draw: ${JSON.stringify(roundDraw)}`);
+        //console.log(`${rounds[i]}`);
+        console.log(`${rounds[i]} Draw: ${JSON.stringify(roundDraw)}`);
         remainingPlayers.splice(0, remainingPlayers.length);
 
         for (let j = 0; j < roundDraw.length; j += 2) {
@@ -243,11 +315,21 @@ const simTournament = async (players, opponents) => {
             console.log(`Match ${j/2}: ${matchPlayers[0].Name} - ${matchPlayers[1].Name}`)
             console.log(`Winner: ${winner.Name}`);
 
-            if (matchPlayers.includes(players)) {
-                if (winner !== players) {
-                    setPlayerWon(false);
-                    setIsOpen(true);
-                    await delay(500);
+            if (players.length === 2) {
+                if (matchPlayers.flat().includes(players[0].Name)) {
+                    if (winner.length !== 2) {
+                        setPlayerWon(false);
+                        setIsOpen(true);
+                        await delay(500);
+                    }
+                }
+            } else {
+                if (matchPlayers.includes(players)) {
+                    if (winner !== players) {
+                        setPlayerWon(false);
+                        setIsOpen(true);
+                        await delay(500);
+                    }
                 }
             }
 
