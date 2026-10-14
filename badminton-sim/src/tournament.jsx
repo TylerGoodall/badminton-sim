@@ -99,23 +99,13 @@ const calcWinProb = (players) => {
     let playerProb = 0.5;
     
     if (players.flat().length > 2) {
-        if (players[0].length == 2) {
-            const avgStats = calcTeamAvgStats(players[0]);
-            for (const stat of Object.keys(players[1].Stats)) {
-                if (avgStats[stat] > players[1].Stats[stat]) {
-                    playerProb += 0.01
-                } else if (avgStats[stat] < players[1].Stats[stat]) {
-                    playerProb -= 0.01
-                }
-            }
-        } else {
-            const avgStats = calcTeamAvgStats(players[1]);
-            for (const stat of Object.keys(players[0].Stats)) {
-                if (players[0].Stats[stat] > avgStats[stat]) {
-                    playerProb += 0.01
-                } else if (players[0].Stats[stat] < avgStats[stat]) {
-                    playerProb -= 0.01
-                }
+        const team1AvgStats = calcTeamAvgStats(players[0]);
+        const team2AvgStats = calcTeamAvgStats(players[1]);
+        for (const stat of Object.keys(team1AvgStats)) {
+            if (team1AvgStats[stat] > team2AvgStats[stat]) {
+                playerProb += 0.01
+            } else if (team1AvgStats[stat] < team2AvgStats[stat]) {
+                playerProb -= 0.01
             }
         }
         console.log(`doubles win prob: ${playerProb}`);
@@ -173,19 +163,14 @@ const simMatch = async (players, currentPlayer) => {
         if (players.flat().includes(currentPlayer[0])) {
             console.log(`YOUR SELECTED PLAYER IS PLAYING`);
             isPlayer = true;
-            if (players[0].length == 2) {
-                setPlayer({
-                    Overall: Math.floor((players[0][0].Overall + players[0][1].Overall) / 2),
-                    Name: `${players[0][1].Name},${players[0][0].Name}`
-                });
-                setOpponent(players[1]);
-            } else {
-                setPlayer(players[0]);
-                setOpponent({
-                    Overall: Math.floor((players[1][0].Overall + players[1][1].Overall) / 2),
-                    Name: `${players[1][1].Name},${players[1][0].Name}`
-                });
-            }
+            setPlayer({
+                Overall: Math.floor((players[0][0].Overall + players[0][1].Overall) / 2),
+                Name: `${players[0][0].Name},${players[0][1].Name}`
+            });
+            setOpponent({
+                Overall: Math.floor((players[1][0].Overall + players[1][1].Overall) / 2),
+                Name: `${players[1][0].Name},${players[1][1].Name}`
+            });
             resetScoreboard();
         }
     } else {
@@ -198,7 +183,6 @@ const simMatch = async (players, currentPlayer) => {
             resetScoreboard();
         }
     }
-
     
     const sets = 3;
     let playerSetsWon = 0;
@@ -225,13 +209,13 @@ const simMatch = async (players, currentPlayer) => {
                 if (server == 0) {
                     playerScore++;
                     if (isPlayer) {
-                        await delay(200);
+                        //await delay(200);
                         handlePlayerSetScoreUpdate(i, playerScore);
                     }
                 } else {
                     opponentScore++;
                     if (isPlayer) {
-                        await delay(200);
+                        //await delay(200);
                         handleOpponentSetScoreUpdate(i, opponentScore);
                     }
                 }
@@ -239,13 +223,13 @@ const simMatch = async (players, currentPlayer) => {
                 if (server == 0) {
                     playerScore++;
                     if (isPlayer) {
-                        await delay(200);
+                        //await delay(200);
                         handlePlayerSetScoreUpdate(i, playerScore);
                     }
                 } else {
                     opponentScore++;
                     if (isPlayer) {
-                        await delay(200);
+                        //await delay(200);
                         handleOpponentSetScoreUpdate(i, opponentScore);
                     }
                 }
@@ -285,8 +269,8 @@ const simTournament = async (players, opponents) => {
     let remainingPlayers;
 
     if (players.length === 2) {
-        let a = [[...players]];
-        remainingPlayers = opponents.concat(a);
+        let temp = [[...players]];
+        remainingPlayers = opponents.concat(temp);
     } else {
         remainingPlayers = opponents.concat(players);
     }
@@ -306,7 +290,7 @@ const simTournament = async (players, opponents) => {
         console.log(`Remaining Players: ${remainingPlayers.length}`);
         const roundDraw = [...remainingPlayers.sort(() => 0.5 - Math.random())];
         //console.log(`${rounds[i]}`);
-        console.log(`${rounds[i]} Draw: ${JSON.stringify(roundDraw)}`);
+        //console.log(`${rounds[i]} Draw: ${JSON.stringify(roundDraw)}`);
         remainingPlayers.splice(0, remainingPlayers.length);
 
         for (let j = 0; j < roundDraw.length; j += 2) {
@@ -316,8 +300,10 @@ const simTournament = async (players, opponents) => {
             console.log(`Winner: ${winner.Name}`);
 
             if (players.length === 2) {
-                if (matchPlayers.flat().includes(players[0].Name)) {
-                    if (winner.length !== 2) {
+                console.log(`dou match fin: include ${players[0].Name} ${matchPlayers.flat().includes(players[0])}`)
+                if (matchPlayers.flat().includes(players[0])) {
+                    console.log(`dou match winner include: ${players[0].Name} ${winner.flat().includes(players[0])}`);
+                    if (!winner.flat().includes(players[0])) {
                         setPlayerWon(false);
                         setIsOpen(true);
                         await delay(500);
@@ -337,10 +323,18 @@ const simTournament = async (players, opponents) => {
         }
     }
 
-    if (remainingPlayers.find(a => a.Name == players.Name)) {
-        setPlayerWon(true);
-        setIsOpen(true);
-        await delay(500);
+    if (players.length === 2) {
+        if (remainingPlayers.flat().includes(players[0])) {
+            setPlayerWon(true);
+            setIsOpen(true);
+            await delay(500);
+        }
+    } else {
+        if (remainingPlayers.find(a => a.Name == players.Name)) {
+            setPlayerWon(true);
+            setIsOpen(true);
+            await delay(500);
+        }
     }
 }
 
@@ -351,12 +345,16 @@ const handleEvent = async () => {
         setEvent(allEvents[i]);
         console.log(`Event ${events[allEvents[i]]} players - ${selected[allEvents[i]].length}: ${selected[allEvents[i]]}`);
         let players;
-        let opponents;
+        let opponents = [];
 
         if (i > 1) {
             //console.log(`Player 1: ${selected[allEvents[i]][0]}, Player 2: ${selected[allEvents[i]][1]}`);
             players = allPlayers.filter(a => selected[allEvents[i]].includes(a.Name));
-            opponents = [...playersNotPlayed.filter(a => !selected[allEvents[i]].includes(a.Name) && a.Gender === players[0].Gender).slice(0, 15)];
+            let doubleOpponents = [...playersNotPlayed.filter(a => !selected[allEvents[i]].includes(a.Name) && a.Gender === players[0].Gender).slice(0, 30)];
+            for (let j = 0; j < doubleOpponents.length; j+=2) {
+                opponents.push([doubleOpponents[j], doubleOpponents[j+1]]);
+            }
+            console.log(`duo opp length: ${opponents.length}`);
         } else {
             players = allPlayers.find(a => a.Name === selected[allEvents[i]]);
             setCurrentPlayer(players);
@@ -413,7 +411,8 @@ if (loading) {
                         <div className="flex">
                             <p className="text-[#f0eee9] font-bold mr-2">{player?.Overall}</p>
                             <p className="text-[#f0eee9] mr-2">{player?.Name}</p>
-                            {selected[event] === player?.Name ? <p className="text-gray-700">You</p> : <></>}
+                            {/*console.log(`is player ${selected[event]} - ${player?.Name}: ${selected[event] === player?.Name}`)*/}
+                            {selected[event].toString() === player?.Name ? <p className="text-gray-700">You</p> : <></>}
                         </div>
                         <div className="flex">
                             <div className={`w-[4rem] h-[4rem] bg-[#0f1111] ${playerSet1Score >= 21 && (playerSet1Score - opponentSet1Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-red-500 text-[#f0eee9]`} rounded-xl text-center mr-1`}>{playerSet1Score}</div>
@@ -426,7 +425,8 @@ if (loading) {
                         <div className="flex">
                             <p className="text-[#f0eee9] font-bold mr-2">{opponent?.Overall}</p>
                             <p className="text-[#f0eee9] mr-2">{opponent?.Name}</p>
-                            {selected[event] === opponent?.Name ? <p className="text-gray-700">You</p> : <></>}
+                            {/*console.log(`is opponent ${typeof(selected[event])} - ${opponent?.Name} : ${selected[event] === opponent?.Name}`)*/}
+                            {selected[event].toString() === opponent?.Name ? <p className="text-gray-700">You</p> : <></>}
                         </div>
                         <div className="flex">
                             <div className={`w-[4rem] h-[4rem] bg-[#0f1111] ${opponentSet1Score >= 21 && (opponentSet1Score - playerSet1Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-red-500 text-[#f0eee9]`} rounded-xl text-center mr-1`}>{opponentSet1Score/*opponentScore[0]*/}</div>
