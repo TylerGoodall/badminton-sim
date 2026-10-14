@@ -209,13 +209,13 @@ const simMatch = async (players, currentPlayer) => {
                 if (server == 0) {
                     playerScore++;
                     if (isPlayer) {
-                        //await delay(200);
+                        await delay(200);
                         handlePlayerSetScoreUpdate(i, playerScore);
                     }
                 } else {
                     opponentScore++;
                     if (isPlayer) {
-                        //await delay(200);
+                        await delay(200);
                         handleOpponentSetScoreUpdate(i, opponentScore);
                     }
                 }
@@ -223,13 +223,13 @@ const simMatch = async (players, currentPlayer) => {
                 if (server == 0) {
                     playerScore++;
                     if (isPlayer) {
-                        //await delay(200);
+                        await delay(200);
                         handlePlayerSetScoreUpdate(i, playerScore);
                     }
                 } else {
                     opponentScore++;
                     if (isPlayer) {
-                        //await delay(200);
+                        await delay(200);
                         handleOpponentSetScoreUpdate(i, opponentScore);
                     }
                 }
@@ -341,7 +341,7 @@ const simTournament = async (players, opponents) => {
 const handleEvent = async () => {
     const allEvents = ["MS", "WS", "MD", "WD", "XD"];
     let playersNotPlayed = [...allPlayers];
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 4; i++) {
         setEvent(allEvents[i]);
         console.log(`Event ${events[allEvents[i]]} players - ${selected[allEvents[i]].length}: ${selected[allEvents[i]]}`);
         let players;
@@ -412,7 +412,8 @@ if (loading) {
                             <p className="text-[#f0eee9] font-bold mr-2">{player?.Overall}</p>
                             <p className="text-[#f0eee9] mr-2">{player?.Name}</p>
                             {/*console.log(`is player ${selected[event]} - ${player?.Name}: ${selected[event] === player?.Name}`)*/}
-                            {selected[event].toString() === player?.Name ? <p className="text-gray-700">You</p> : <></>}
+                            {(event === "MS" || event === "WS") && (selected[event].toString() === player?.Name) ? <p className="text-gray-700">You</p> : <></>}
+                            {(event === "MD" || event === "WD" || event === "XD") && (selected[event].sort().toString() === player?.Name) ? <p className="text-gray-700">You</p> : <></>}
                         </div>
                         <div className="flex">
                             <div className={`w-[4rem] h-[4rem] bg-[#0f1111] ${playerSet1Score >= 21 && (playerSet1Score - opponentSet1Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-red-500 text-[#f0eee9]`} rounded-xl text-center mr-1`}>{playerSet1Score}</div>
@@ -426,7 +427,8 @@ if (loading) {
                             <p className="text-[#f0eee9] font-bold mr-2">{opponent?.Overall}</p>
                             <p className="text-[#f0eee9] mr-2">{opponent?.Name}</p>
                             {/*console.log(`is opponent ${typeof(selected[event])} - ${opponent?.Name} : ${selected[event] === opponent?.Name}`)*/}
-                            {selected[event].toString() === opponent?.Name ? <p className="text-gray-700">You</p> : <></>}
+                            {(event === "MS" || event === "WS") && (selected[event].toString() === opponent?.Name) ? <p className="text-gray-700">You</p> : <></>}
+                            {(event === "MD" || event === "WD" || event === "XD") && (selected[event].sort().toString() === opponent?.Name) ? <p className="text-gray-700">You</p> : <></>}
                         </div>
                         <div className="flex">
                             <div className={`w-[4rem] h-[4rem] bg-[#0f1111] ${opponentSet1Score >= 21 && (opponentSet1Score - playerSet1Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-red-500 text-[#f0eee9]`} rounded-xl text-center mr-1`}>{opponentSet1Score/*opponentScore[0]*/}</div>
