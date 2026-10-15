@@ -341,7 +341,7 @@ const simTournament = async (players, opponents) => {
 const handleEvent = async () => {
     const allEvents = ["MS", "WS", "MD", "WD", "XD"];
     let playersNotPlayed = [...allPlayers];
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 5; i++) {
         setEvent(allEvents[i]);
         console.log(`Event ${events[allEvents[i]]} players - ${selected[allEvents[i]].length}: ${selected[allEvents[i]]}`);
         let players;
@@ -350,9 +350,18 @@ const handleEvent = async () => {
         if (i > 1) {
             //console.log(`Player 1: ${selected[allEvents[i]][0]}, Player 2: ${selected[allEvents[i]][1]}`);
             players = allPlayers.filter(a => selected[allEvents[i]].includes(a.Name));
-            let doubleOpponents = [...playersNotPlayed.filter(a => !selected[allEvents[i]].includes(a.Name) && a.Gender === players[0].Gender).slice(0, 30)];
-            for (let j = 0; j < doubleOpponents.length; j+=2) {
-                opponents.push([doubleOpponents[j], doubleOpponents[j+1]]);
+
+            if (i === 4) {
+                let mensOpponents = [...playersNotPlayed.filter(a => !selected[allEvents[i]].includes(a.Name) && a.Gender === players[0].Gender).slice(0, 15).sort(() => 0.5 - Math.random())];
+                let womensOpponents = [...playersNotPlayed.filter(a => !selected[allEvents[i]].includes(a.Name) && a.Gender === players[1].Gender).slice(0, 15).sort(() => 0.5 - Math.random())];
+                for (let k = 0; k < mensOpponents.length; k++) {
+                    opponents.push([mensOpponents[k], womensOpponents[k]]);
+                }
+            } else {
+                let doubleOpponents = [...playersNotPlayed.filter(a => !selected[allEvents[i]].includes(a.Name) && a.Gender === players[0].Gender).slice(0, 30).sort(() => 0.5 - Math.random())];
+                for (let j = 0; j < doubleOpponents.length; j+=2) {
+                    opponents.push([doubleOpponents[j], doubleOpponents[j+1]]);
+                }
             }
             console.log(`duo opp length: ${opponents.length}`);
         } else {
