@@ -387,6 +387,19 @@ const handleEvent = async () => {
     //simTournament();
 }
 
+function Doubles(){
+    const playerNames = player?.Name.split(",");
+    const opponentNames = opponent?.Name.split(",");
+    return (
+        <div>
+            <button className="rounded-full bg-rose-500 w-10 h-10 -translate-y-80 translate-x-44" disabled>{playerNames[0]}</button>
+            <button className="rounded-full bg-rose-500 w-10 h-10 -translate-y-80 translate-x-2" disabled>{playerNames[1]}</button>
+            <button className="rounded-full bg-sky-500 w-10 h-10 -translate-y-23 translate-x-23" disabled>{opponentNames[1]}</button>
+            <button className="rounded-full bg-sky-500 w-10 h-10 -translate-y-23 -translate-x-18" disabled>{opponentNames[0]}</button>
+        </div>
+    )
+};
+
 useEffect(() => {
     setSelected(JSON.parse(params.player));
     fetch('/players.json')
@@ -449,18 +462,24 @@ if (loading) {
                     </div>
                 </div>
                 <div className="bg-green-600 w-75 h-100 p-4 mt-4">
-                    <svg width={75} height={100}>
-                        <rect width={75} height={100} style={{fill: "transparent", strokeWidth: 2, stroke: "#f0eee9"}}/>
-                        <line x1={5} x2={5} y1={0} y2={100} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
-                        <line x1={70} x2={70} y1={0} y2={100} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
-                        <line x1={0} x2={75} y1={5} y2={5} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
-                        <line x1={0} x2={75} y1={95} y2={95} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
-                        <line x1={0} x2={75} y1={35} y2={35} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
-                        <line x1={0} x2={75} y1={65} y2={65} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
-                        <line x1={0} x2={75} y1={50} y2={50} style={{strokeWidth: 2, stroke: "#f0eee9", strokeDasharray: 5}}/>
-                        <line x1={37} x2={37} y1={5} y2={35} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
-                        <line x1={37} x2={37} y1={95} y2={65} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
+                    <svg className="w-full h-full"/*width={75} height={100}*/>
+                        <rect width={265} height={365} style={{fill: "transparent", strokeWidth: 2, stroke: "#f0eee9"}}/>
+                        <line x1={10} x2={10} y1={0} y2={365} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
+                        <line x1={255} x2={255} y1={0} y2={365} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
+                        <line x1={0} x2={265} y1={10} y2={10} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
+                        <line x1={0} x2={265} y1={355} y2={355} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
+                        <line x1={0} x2={265} y1={128} y2={128} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
+                        <line x1={0} x2={265} y1={236} y2={236} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
+                        <line x1={0} x2={265} y1={182} y2={182} style={{strokeWidth: 2, stroke: "#f0eee9", strokeDasharray: 5}}/>
+                        <line x1={132} x2={132} y1={0} y2={128} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
+                        <line x1={132} x2={132} y1={365} y2={236} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
                     </svg>
+                    {(event === "MS" || event === "WS") ? 
+                        <div>
+                            <button className="rounded-full bg-rose-500 w-10 h-10 -translate-y-80 translate-x-44" disabled>{player?.Name}</button>
+                            <button className="rounded-full bg-sky-500 w-10 h-10 -translate-y-23 translate-x-3" disabled>{opponent?.Name}</button>
+                        </div> : <></>}
+                    {(event === "MD" || event === "WD" || event === "XD") ? <Doubles /> : <></>}
                 </div>
             </div>
             <p className="text-[#f0eee9] mb-2">You Selected {player?.Name}</p>
