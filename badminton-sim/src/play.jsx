@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { IoReload } from "react-icons/io5";
 import Player from "./components/player";
 
 function Play(){
@@ -7,6 +8,7 @@ const [event, setEvent] = useState({Event: "", Gender: ""});
 const [players, setPlayers] = useState([]);
 const [clicked, setClicked] =  useState(false);
 const [showSpin, setShowSpin] = useState(true);
+const [reroll, setReroll] = useState(2);
 const [selPlayers, setSelPlayers] = useState(0);
 const [selPlayer, setSelPlayer] = useState();
 const [remainingPlayers, setRemainingPlayers] = useState([]);
@@ -257,6 +259,12 @@ const handleSpin = async () => {
     setClicked(true);
 }
 
+const handleReroll = async () => {
+    const newReroll = reroll - 1;
+    setReroll(newReroll);
+    await handleSpin();
+}
+
 useEffect(() => {
     //generatePlayers();
     //setLoading(false);
@@ -281,6 +289,7 @@ if (loading) {
             {console.log(`Selected: ${JSON.stringify(selected)}`)}
             <div className="flex p-[10rem] justify-center">
                 <div className="basis-1/2">
+                    <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={() => location.reload()}>Restart<IoReload className="inline ml-1 font-bold"/></button>
                     <h2 className="text-[#f0eee9] font-bold mb-2">Your Team</h2>
                     <div className="w-[10rem] bg-gray-900 h-[8rem] border-2 border-zinc-500 rounded-lg">
                         <p className="text-[#f0eee9]">Men's Singles</p>
@@ -345,6 +354,7 @@ if (loading) {
                 </div>
                 <div className="basis-1/2">
                     {selPlayers !== 8 && <div className="flex flex-col">
+                        {reroll !== 0 && clicked ? <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleReroll}>Reroll<IoReload className="inline ml-1 mr-1"/> ({reroll} left)</button> : <></>}
                         <div className="flex flex-col">
                             <div className="flex basis-1/2 mb-2">
                                 <p className="text-gray-100 mr-28">Event</p>
