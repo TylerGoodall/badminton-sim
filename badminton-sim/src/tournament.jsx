@@ -42,6 +42,8 @@ const [playerSet3Score, setPlayerSet3Score] = useState();
 const [opponentSet1Score, setOpponentSet1Score] = useState();
 const [opponentSet2Score, setOpponentSet2Score] = useState();
 const [opponentSet3Score, setOpponentSet3Score] = useState();
+const [playerWonPoint, setPlayerWonPoint] = useState(false);
+const [opponentWonPoint, setOpponetWonPoint] = useState(false);
 
 const [playerWon, setPlayerWon] = useState(false);
 
@@ -133,7 +135,8 @@ const isMatchOver = (playerSetsWon, opponentSetsWon) => {
 
 const delay = (ms) => { return new Promise(resolve => setTimeout(resolve, ms))} 
 
-const handlePlayerSetScoreUpdate = (set, newScore) => {
+const handlePlayerSetScoreUpdate = async (set, newScore) => {
+    setPlayerWonPoint(true);
     if (set == 0) {
         setPlayerSet1Score(newScore);
     } else if (set == 1) {
@@ -141,10 +144,14 @@ const handlePlayerSetScoreUpdate = (set, newScore) => {
     } else if (set == 2) {
         setPlayerSet3Score(newScore);
     }
+
+    await delay(50);
+    setPlayerWonPoint(false);
     //console.log(`New Player Score: ${newScore}`);
 }
 
-const handleOpponentSetScoreUpdate = (set, newScore) => {
+const handleOpponentSetScoreUpdate = async (set, newScore) => {
+    setOpponetWonPoint(true);
     if (set == 0) {
         setOpponentSet1Score(newScore);
     } else if (set == 1) {
@@ -152,6 +159,9 @@ const handleOpponentSetScoreUpdate = (set, newScore) => {
     } else if (set == 2) {
         setOpponentSet3Score(newScore);
     }
+
+    await delay(50);
+    setOpponetWonPoint(false);
     //console.log(`New Opp Score: ${newScore}`);
 }
 
@@ -210,13 +220,13 @@ const simMatch = async (players, currentPlayer) => {
                     playerScore++;
                     if (isPlayer) {
                         await delay(200);
-                        handlePlayerSetScoreUpdate(i, playerScore);
+                        await handlePlayerSetScoreUpdate(i, playerScore);
                     }
                 } else {
                     opponentScore++;
                     if (isPlayer) {
                         await delay(200);
-                        handleOpponentSetScoreUpdate(i, opponentScore);
+                        await handleOpponentSetScoreUpdate(i, opponentScore);
                     }
                 }
             } else {
@@ -224,13 +234,13 @@ const simMatch = async (players, currentPlayer) => {
                     playerScore++;
                     if (isPlayer) {
                         await delay(200);
-                        handlePlayerSetScoreUpdate(i, playerScore);
+                        await handlePlayerSetScoreUpdate(i, playerScore);
                     }
                 } else {
                     opponentScore++;
                     if (isPlayer) {
                         await delay(200);
-                        handleOpponentSetScoreUpdate(i, opponentScore);
+                        await handleOpponentSetScoreUpdate(i, opponentScore);
                     }
                 }
                 server = 1 - server;
@@ -473,6 +483,8 @@ if (loading) {
                         <line x1={0} x2={265} y1={182} y2={182} style={{strokeWidth: 2, stroke: "#f0eee9", strokeDasharray: 5}}/>
                         <line x1={132} x2={132} y1={0} y2={128} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
                         <line x1={132} x2={132} y1={365} y2={236} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
+                        {playerWonPoint && <rect width={265} height={182} style={{fill: "#03fc60", opacity: 0.6}}/>}
+                        {opponentWonPoint && <rect width={265} height={182} x={0} y={182} style={{fill: "#03fc60", opacity: 0.6}}/>}
                     </svg>
                     {(event === "MS" || event === "WS") ? 
                         <div>
