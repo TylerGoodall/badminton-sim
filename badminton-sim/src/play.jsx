@@ -12,8 +12,6 @@ const [reroll, setReroll] = useState(2);
 const [selPlayers, setSelPlayers] = useState(0);
 const [selPlayer, setSelPlayer] = useState();
 const [remainingPlayers, setRemainingPlayers] = useState([]);
-//const [remainingEvents, setRemainingEvents] = useState(["Men's Singles", "Women's Doubles", "Men's Doubles", "Women's Doubles", "Mixed Doubles"]);
-//const [showEvents, setShowEvents] = useState(false);
 const [loading, setLoading] = useState(true);
 const navigate = useNavigate();
 
@@ -112,26 +110,9 @@ const calculateOverall = (stats) => {
 }
 
 const handleSelectPlayer = (player, event) => {
-    /*setSelPlayer(player);
-    setClicked(false);
-    setRemainingPlayers(players.filter(a => a.Name != player.Name));*/
-    //setShowEvents(true);
     setSelPlayer(player);
     setSelPlayers(selPlayers + 1);
     setEvent(event);
-
-    //let arr = remainingEvents.filter(a => !(a.Event === event && a.Gender === player.Gender));
-    //console.log(`events left: ${JSON.stringify(arr)}`);
-
-    /*remainingEvents.forEach(element => {
-        console.log(`Event: ${element.Event}, Gender: ${element.Gender}`);
-        console.log(`Event: ${event}, Gender: ${player.Gender}`);
-        if (!(element.Event === event && element.Gender === player.Gender)) {
-            console.log(`not selected`);
-        } else {
-            console.log(`selected`);
-        }
-    });*/
 
     if (event === "MS" || event === "WS" || event === "XD") {
         setRemainingEvents(remainingEvents.filter(a => !(a.Event === event && a.Gender === player.Gender)));
@@ -207,18 +188,6 @@ const handleSelectPlayer = (player, event) => {
     console.log(`Object: ${JSON.stringify(selected)}`);
 }
 
-function listEvents(player) {
-    return (
-        <div className="flex wrap justify-between p-1">
-            {player.Events.map(event => 
-                <div key={event} className="bg-cyan-700 hover:bg-cyan-800 border-1 max-w-[5rem] border-cyan-900 p-1 rounded-md">
-                    <p className="text-[#f0eee9] text-xs hover:cursor-pointer mr-1">{event}</p>
-                </div>
-            )}
-        </div>
-    )
-}
-
 function listPlayers() {
     const filteredPlayers = [...remainingPlayers.filter(a => a.Gender === event.Gender)];
     console.log(`filtered players left: ${JSON.stringify(filteredPlayers)}`)
@@ -229,22 +198,6 @@ function listPlayers() {
         <div className="grid gap-1">
             {randomPlayers.map(player => 
                 <Player player={player} handleSelectPlayer={handleSelectPlayer} remainingEvents={remainingEvents}/>
-                /*<div key={player.Name} className="flex flex-col bg-red-700 hover:bg-red-900 p-1 rounded-md" onClick={() => handleSelectPlayer(player)}>
-                    <div className="flex justify-between">
-                        <div className="flex gap-1">
-                            <p className="rounded-md bg-lime-700 p-2 h-[2rem] text-[#f0eee9]">{player.Overall}</p>
-                            <p className="text-[#f0eee9]">{player.Name}</p>
-                            <p className="text-gray-700">{player.Gender == "M" ? "Man" : "Woman"}</p>
-                        </div>
-                        <div className="flex">
-                            {player.Events.map(event => 
-                                <div className="rounded-md border-1 border-purple-600 text-xs text-purple-600 p-1 bg-[#0f1111] h-[1.75rem]">{event}</div>
-                            )}
-                        </div>
-                    </div>
-                    {/*console.log(player)*/
-                    /*showEvents && listEvents(player)
-                </div>*/
             )}
         </div>
     )
@@ -285,7 +238,6 @@ if (loading) {
 
     return(
         <div className="h-100dvh w-screen bg-[#0f1111]">
-            {/*console.log(players)*/}
             {console.log(`Selected: ${JSON.stringify(selected)}`)}
             <div className="flex p-[10rem] justify-center">
                 <div className="basis-1/2">

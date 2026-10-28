@@ -121,7 +121,6 @@ const calcWinProb = (players) => {
         }
     }
 
-    //console.log(`Player Prob: ${playerProb}`);
     return playerProb;
 }
 
@@ -145,9 +144,8 @@ const handlePlayerSetScoreUpdate = async (set, newScore) => {
         setPlayerSet3Score(newScore);
     }
 
-    await delay(50);
+    await delay(100);
     setPlayerWonPoint(false);
-    //console.log(`New Player Score: ${newScore}`);
 }
 
 const handleOpponentSetScoreUpdate = async (set, newScore) => {
@@ -160,9 +158,8 @@ const handleOpponentSetScoreUpdate = async (set, newScore) => {
         setOpponentSet3Score(newScore);
     }
 
-    await delay(50);
+    await delay(100);
     setOpponetWonPoint(false);
-    //console.log(`New Opp Score: ${newScore}`);
 }
 
 const simMatch = async (players, currentPlayer) => {
@@ -202,10 +199,8 @@ const simMatch = async (players, currentPlayer) => {
     const opponentWinProb = 1 - playerWinProb;
     const winProbs = [playerWinProb, opponentWinProb];
     let server = Math.floor(Math.random() * 2);
-    //console.log(`Server: ${server}`)
 
     for (let i = 0; i < sets; i++) {
-        //console.log(`Player Sets: ${playerSetsWon}, Opp Sets: ${opponentSetsWon}`);
         if (isMatchOver(playerSetsWon, opponentSetsWon)) {
             break;
         }
@@ -219,13 +214,13 @@ const simMatch = async (players, currentPlayer) => {
                 if (server == 0) {
                     playerScore++;
                     if (isPlayer) {
-                        await delay(200);
+                        await delay(100);
                         await handlePlayerSetScoreUpdate(i, playerScore);
                     }
                 } else {
                     opponentScore++;
                     if (isPlayer) {
-                        await delay(200);
+                        await delay(100);
                         await handleOpponentSetScoreUpdate(i, opponentScore);
                     }
                 }
@@ -233,28 +228,24 @@ const simMatch = async (players, currentPlayer) => {
                 if (server == 0) {
                     playerScore++;
                     if (isPlayer) {
-                        await delay(200);
+                        await delay(100);
                         await handlePlayerSetScoreUpdate(i, playerScore);
                     }
                 } else {
                     opponentScore++;
                     if (isPlayer) {
-                        await delay(200);
+                        await delay(100);
                         await handleOpponentSetScoreUpdate(i, opponentScore);
                     }
                 }
                 server = 1 - server;
             }
-            
-            //console.log(`Set ${i+1}: ${player.Name}: ${playerScore} - ${opponent.Name}: ${opponentScore}`);
 
             if (playerScore >= 21 && (playerScore - opponentScore >= 2)) {
                 playerSetsWon++;
-                //console.log(`21 Player Sets: ${playerSetsWon}, Opp Sets: ${opponentSetsWon}`);
                 break;
             } else if (opponentScore >= 21 && (opponentScore - playerScore >= 2)) {
                 opponentSetsWon++;
-                //console.log(`21 Player Sets: ${playerSetsWon}, Opp Sets: ${opponentSetsWon}`);
                 break;
             } else if (playerScore == 30 && opponentScore == 29) {
                 playerSetsWon++;
@@ -266,11 +257,6 @@ const simMatch = async (players, currentPlayer) => {
 
         }
     }
-    //console.log(`Winner: ${playerSetsWon > opponentSetsWon ? player.Name : opponent.Name}`);
-    /*if (isPlayer) {
-        setPlayerWon(playerSetsWon > opponentSetsWon ? players[0] : players[1]);
-        setIsOpen(true);
-    }*/
 
     return (playerSetsWon > opponentSetsWon ? players[0] : players[1])
 }
@@ -284,8 +270,7 @@ const simTournament = async (players, opponents) => {
     } else {
         remainingPlayers = opponents.concat(players);
     }
-    //console.log(`rem players: ${JSON.stringify(remainingPlayers)}`);
-    //console.log(`players: ${JSON.stringify(players)}`);
+
     for (let i = 0; i < 4; i++) {
         if (players.length === 2) {
             console.log(`is player left: ${remainingPlayers.flat().includes(players[0])}`);
@@ -299,8 +284,6 @@ const simTournament = async (players, opponents) => {
         }
         console.log(`Remaining Players: ${remainingPlayers.length}`);
         const roundDraw = [...remainingPlayers.sort(() => 0.5 - Math.random())];
-        //console.log(`${rounds[i]}`);
-        //console.log(`${rounds[i]} Draw: ${JSON.stringify(roundDraw)}`);
         remainingPlayers.splice(0, remainingPlayers.length);
 
         for (let j = 0; j < roundDraw.length; j += 2) {
@@ -358,7 +341,6 @@ const handleEvent = async () => {
         let opponents = [];
 
         if (i > 1) {
-            //console.log(`Player 1: ${selected[allEvents[i]][0]}, Player 2: ${selected[allEvents[i]][1]}`);
             players = allPlayers.filter(a => selected[allEvents[i]].includes(a.Name));
 
             if (i === 4) {
@@ -379,22 +361,10 @@ const handleEvent = async () => {
             setCurrentPlayer(players);
             opponents = [...playersNotPlayed.filter(a => a.Name !== players.Name && a.Gender === players.Gender).slice(0, 15)];
         }
-        //console.log(`Players: ${JSON.stringify(players)}`);
-
-        //console.log(`Opp: ${JSON.stringify(opponents)}`);
 
         playersNotPlayed = playersNotPlayed.filter(a => !opponents.includes(a));
         await simTournament(players, opponents);
-
-        /*let simNextEvent = false;
-        while (!simNextEvent) {
-            console.log(`modal open: ${isOpen}`);
-            if (!isOpen) {
-                simNextEvent = true;
-            }
-        }*/
     }
-    //simTournament();
 }
 
 function Doubles(){
@@ -415,11 +385,7 @@ useEffect(() => {
     fetch('/players.json')
     .then(response => response.json())
     .then(data => {
-        //setSelected(data.find(a => a.Name == params.player));
-        //setPlayer(data.find(a => a.Name == params.player));
         setAllPlayers(data);
-        //setRemainingPlayers(data.filter(a => a.Name != params.player));
-        //getOpponent(data.filter(a => a.Name !== params.player));
     })
     .finally(setLoading(false));
 
@@ -494,8 +460,7 @@ if (loading) {
                     {(event === "MD" || event === "WD" || event === "XD") ? <Doubles /> : <></>}
                 </div>
             </div>
-            <p className="text-[#f0eee9] mb-2">You Selected {player?.Name}</p>
-            <p className="text-[#f0eee9]">Your opponent is {opponent?.Name}</p>
+
             <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleEvent}>Start Game</button>
             
             <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
