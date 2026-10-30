@@ -232,72 +232,75 @@ useEffect(() => {
 
 if (loading) {
     return (
-        <div className="h-100dvh w-screen bg-[#0f1111] text-[#f0eee9]">Loading...</div>
+        <div className="h-screen w-full bg-[#0f1111] text-[#f0eee9]">Loading...</div>
     )
 }
 
     return(
-        <div className="h-100dvh w-screen bg-[#0f1111]">
+        <div className="h-full w-full bg-[#0f1111]">
             {console.log(`Selected: ${JSON.stringify(selected)}`)}
             <div className="flex p-[10rem] justify-center">
                 <div className="basis-1/2">
-                    <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={() => location.reload()}>Restart<IoReload className="inline ml-1 font-bold"/></button>
-                    <h2 className="text-[#f0eee9] font-bold mb-2">Your Team</h2>
-                    <div className="w-[10rem] bg-gray-900 h-[8rem] border-2 border-zinc-500 rounded-lg">
-                        <p className="text-[#f0eee9]">Men's Singles</p>
-                        <div className="border-1 border-zinc-500"/>
-                        <div className="p-4 justify-center">
-                            <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
-                                <p className="text-gray-400 text-center">{selected.MS}</p>
+                    <div className="flex gap-6 ml-2 mb-2">
+                        <h2 className="text-xl text-[#f0eee9] font-bold">Your Team</h2>
+                        <button className="w-[6rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700" onClick={() => location.reload()}>Restart<IoReload className="inline ml-1 font-bold"/></button>
+                    </div>
+                    <div className="flex gap-[1rem] mb-2">
+                        <div className="w-[8rem] bg-[#262b2b] h-[8rem] border-2 border-[#595959] rounded-lg justify-center items-center">
+                            <p className="text-[#f0eee9] text-sm text-center p-0.5">Men's Singles</p>
+                            <div className="border-1 border-[#595959]"/>
+                            <div className="w-full h-[6rem] flex justify-center items-center">
+                                <div className="w-[4rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] justify-center place-content-center">
+                                    <p className="text-[#f0eee9] font-bold text-center">{selected.MS}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="w-[8rem] bg-[#262b2b] h-[8rem] border-2 border-[#595959] rounded-lg">
+                            <p className="text-[#f0eee9] text-sm text-center p-0.5">Women's Singles</p>
+                            <div className="border-1 border-[#595959]"/>
+                            <div className="w-full h-[6rem] flex justify-center items-center">
+                                <div className="w-[4rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                                    <p className="text-[#f0eee9] font-bold text-center">{selected.WS}</p>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div className="w-[10rem] bg-gray-900 h-[8rem] border-2 border-zinc-500 rounded-lg">
-                        <p className="text-[#f0eee9]">Women's Singles</p>
-                        <div className="border-1 border-zinc-500"/>
-                        <div className="p-4 justify-center">
-                            <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
-                                <p className="text-gray-400 text-center">{selected.WS}</p>
+                    <div className="w-[17rem] bg-[#262b2b] h-[8rem] border-2 border-[#595959] rounded-lg mb-2">
+                        <p className="text-[#f0eee9] text-sm text-center p-0.5">Men's Doubles</p>
+                        <div className="border-1 border-[#595959]"/>
+                        <div className="w-full h-[6rem] flex justify-center items-center gap-10">
+                            <div className="w-[5rem] h-[5rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                                <p className="text-[#f0eee9] font-bold text-center">{selected.MD[0]}</p>
+                            </div>
+                            <div className="w-[5rem] h-[5rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                                <p className="text-[#f0eee9] font-bold text-center">{selected.MD[1]}</p>
                             </div>
                         </div>
                     </div>
 
-                    <div className="w-[16rem] bg-gray-900 h-[8rem] border-2 border-zinc-500 rounded-lg">
-                        <p className="text-[#f0eee9]">Men's Doubles</p>
-                        <div className="border-1 border-zinc-500"/>
-                        <div className="flex justify-between p-4">
-                            <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
-                                <p className="text-gray-400 text-center">{selected.MD[0]}</p>
+                    <div className="w-[17rem] bg-[#262b2b] h-[8rem] border-2 border-[#595959] rounded-lg mb-2">
+                        <p className="text-[#f0eee9] text-sm text-center p-0.5">Women's Doubles</p>
+                        <div className="border-1 border-[#595959]"/>
+                        <div className="w-full h-[6rem] flex justify-center items-center gap-10">
+                            <div className="w-[5rem] h-[5rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                                <p className="text-[#f0eee9] font-bold text-center">{selected.WD[0]}</p>
                             </div>
-                            <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
-                                <p className="text-gray-400 text-center">{selected.MD[1]}</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="w-[16rem] bg-gray-900 h-[8rem] border-2 border-zinc-500 rounded-lg">
-                        <p className="text-[#f0eee9]">Women's Doubles</p>
-                        <div className="border-1 border-zinc-500"/>
-                        <div className="flex justify-between p-4">
-                            <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
-                                <p className="text-gray-400 text-center">{selected.WD[0]}</p>
-                            </div>
-                            <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
-                                <p className="text-gray-400 text-center">{selected.WD[1]}</p>
+                            <div className="w-[5rem] h-[5rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                                <p className="text-[#f0eee9] font-bold text-center">{selected.WD[1]}</p>
                             </div>
                         </div>
                     </div>
 
-                    <div className="w-[16rem] bg-gray-900 h-[8rem] border-2 border-zinc-500 rounded-lg">
-                        <p className="text-[#f0eee9]">Mixed Doubles</p>
-                        <div className="border-1 border-zinc-500"/>
-                        <div className="flex justify-between p-4">
-                            <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
-                                <p className="text-gray-400 text-center">{selected.XD[0]}</p>
+                    <div className="w-[17rem] bg-[#262b2b] h-[8rem] border-2 border-[#595959] rounded-lg mb-2">
+                        <p className="text-[#f0eee9] text-sm text-center p-0.5">Mixed Doubles</p>
+                        <div className="border-1 border-[#595959]"/>
+                        <div className="w-full h-[6rem] flex justify-center items-center gap-10">
+                            <div className="w-[5rem] h-[5rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                                <p className="text-[#f0eee9] font-bold text-center">{selected.XD[0]}</p>
                             </div>
-                            <div className="w-[6rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] items-center">
-                                <p className="text-gray-400 text-center">{selected.XD[1]}</p>
+                            <div className="w-[5rem] h-[5rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                                <p className="text-[#f0eee9] font-bold text-center">{selected.XD[1]}</p>
                             </div>
                         </div>
                     </div>
