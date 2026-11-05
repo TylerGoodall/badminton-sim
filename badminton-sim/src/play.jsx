@@ -183,6 +183,7 @@ const handleSelectPlayer = (player, event) => {
         }
     }
 
+    setClicked(false);
     setShowSpin(true);
     console.log(`Selected Player: ${player.Name}, Event: ${event}`);
     console.log(`Object: ${JSON.stringify(selected)}`);
@@ -208,7 +209,7 @@ const handleSpin = async () => {
     const randomEvent = Math.floor(Math.random() * remainingEvents.length);
     console.log(`Spun event: ${randomEvent}, ${JSON.stringify(remainingEvents[randomEvent])}`)
     setEvent(remainingEvents[randomEvent]);
-    await delay(150);
+    //await delay(150);
     setClicked(true);
 }
 
@@ -270,10 +271,10 @@ if (loading) {
                         <p className="text-[#f0eee9] text-sm text-center p-0.5">Men's Doubles</p>
                         <div className="border-1 border-[#595959]"/>
                         <div className="w-full h-[6rem] flex justify-center items-center gap-10">
-                            <div className="w-[5rem] h-[5rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                            <div className="w-[4rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
                                 <p className="text-[#f0eee9] font-bold text-center">{selected.MD[0]}</p>
                             </div>
-                            <div className="w-[5rem] h-[5rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                            <div className="w-[4rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
                                 <p className="text-[#f0eee9] font-bold text-center">{selected.MD[1]}</p>
                             </div>
                         </div>
@@ -283,10 +284,10 @@ if (loading) {
                         <p className="text-[#f0eee9] text-sm text-center p-0.5">Women's Doubles</p>
                         <div className="border-1 border-[#595959]"/>
                         <div className="w-full h-[6rem] flex justify-center items-center gap-10">
-                            <div className="w-[5rem] h-[5rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                            <div className="w-[4rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
                                 <p className="text-[#f0eee9] font-bold text-center">{selected.WD[0]}</p>
                             </div>
-                            <div className="w-[5rem] h-[5rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                            <div className="w-[4rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
                                 <p className="text-[#f0eee9] font-bold text-center">{selected.WD[1]}</p>
                             </div>
                         </div>
@@ -296,19 +297,19 @@ if (loading) {
                         <p className="text-[#f0eee9] text-sm text-center p-0.5">Mixed Doubles</p>
                         <div className="border-1 border-[#595959]"/>
                         <div className="w-full h-[6rem] flex justify-center items-center gap-10">
-                            <div className="w-[5rem] h-[5rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                            <div className="w-[4rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
                                 <p className="text-[#f0eee9] font-bold text-center">{selected.XD[0]}</p>
                             </div>
-                            <div className="w-[5rem] h-[5rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                            <div className="w-[4rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
                                 <p className="text-[#f0eee9] font-bold text-center">{selected.XD[1]}</p>
                             </div>
                         </div>
                     </div>
 
-                    {selPlayer != null ? <div className="text-[#f0eee9]">You selected {selPlayer.Name}</div> : <></>}
+                    {/*selPlayer != null ? <div className="text-[#f0eee9]">You selected {selPlayer.Name}</div> : <></>*/}
                 </div>
                 <div className="basis-1/2">
-                    {selPlayers !== 8 && <div className="flex flex-col">
+                    {/*selPlayers !== 8 && <div className="flex flex-col">
                         {reroll !== 0 && clicked ? <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleReroll}>Reroll<IoReload className="inline ml-1 mr-1"/> ({reroll} left)</button> : <></>}
                         <div className="flex flex-col">
                             <div className="flex basis-1/2 mb-2">
@@ -323,9 +324,49 @@ if (loading) {
                         <div className="flex w-[14rem] justify-center">
                             {showSpin && <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleSpin}>Spin</button>}
                         </div>
-                    </div>}
-                    {clicked ? listPlayers() : <></>}
-                    {selPlayers === 8 ? <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={() => navigate(`/tournament/${JSON.stringify(selected)}`)}>Start Tournament</button> : <></>}
+                    </div>*/}
+                    {clicked ? 
+                        <div className="w-xl bg-[#262b2b] border-2 border-[#595959] rounded-lg flex flex-col">
+                            <div className="flex justify-between items-center p-2">
+                                <div className="flex flex-col">
+                                    <div className="flex basis-1/2 mb-1 ml-2">
+                                        <p className="text-[#595959] text-sm">Event Spun</p>
+                                    </div>
+                                    <div className="flex basis-1/2 mb-1">
+                                        <p className="w-[9rem] h-[2rem] text-md text-[#f0eee9] text-center">{events[event?.Event]}</p>
+                                        <div className="border-1 border-[#595959]"/>
+                                        <p className="w-[5rem] h-[2rem] text-[#f0eee9] text-center">{genders[event?.Gender]}</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    {reroll !== 0 && clicked ? <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleReroll}>Reroll<IoReload className="inline ml-1 mr-1"/> ({reroll} left)</button> : <></>}
+                                </div>
+                            </div>
+                            <div className="border-1 border-[#595959] mb-1"/>
+                            <div className="p-2">
+                                <p className="text-[#f0eee9] mb-2 p-1">Pick any player and then select the event to play them in.</p>
+                                {listPlayers()} 
+                            </div>
+                        </div>
+                        : 
+                            selPlayers === 8 ? <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={() => navigate(`/tournament/${JSON.stringify(selected)}`)}>Start Tournament</button> 
+                            : 
+                            <div className="flex flex-col">
+                                <div className="flex flex-col">
+                                    <div className="flex basis-1/2 mb-2">
+                                        <p className="text-gray-100 mr-28">Event</p>
+                                        <p className="text-gray-100">Gender</p>
+                                    </div>
+                                    <div className="flex basis-1/2 mb-2">
+                                        <p className="w-[9rem] h-[2rem] border-2 border-gray-400 bg-gray-200 rounded-lg text-md text-[#0f1111] p-0.5 text-center mr-5">{events[event?.Event]}</p>
+                                        <p className="w-[5rem] h-[2rem] border-2 border-gray-400 bg-gray-200 rounded-lg text-[#0f1111] p-0.5 text-center">{genders[event?.Gender]}</p>
+                                    </div>
+                                </div>
+                                <div className="flex w-[14rem] justify-center">
+                                    {showSpin && <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleSpin}>Spin</button>}
+                                </div>
+                            </div>
+                    }
                 </div>
             </div>
         </div>

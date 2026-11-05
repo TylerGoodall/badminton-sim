@@ -34,14 +34,13 @@ const handleSelect = (event) => {
 }
 
     return (
-        <div key={player.Name} className="flex flex-col gap-1 bg-red-700 hover:bg-red-900 p-1 rounded-md" onClick={handleClick}>
+        <div key={player.Name} className="flex flex-col gap-1 bg-[#404848] hover:bg-[#373d3d] p-1 rounded-md" onClick={handleClick}>
             <div className="flex justify-between">
-                <div className="flex gap-1">
-                    <p className="rounded-md bg-lime-700 p-2 h-[2rem] text-[#f0eee9]">{player.Overall}</p>
+                <div className="flex justify-center items-center gap-1">
+                    <p className={`rounded-md ${player.Gender == "M" ? "bg-[#0e97c9]" : "bg-[#c90e69]"} h-[2rem] w-[2rem] text-[#f0eee9] text-center`}>{player.Overall}</p>
                     <p className="text-[#f0eee9]">{player.Name}</p>
-                    <p className="text-gray-700">{player.Gender == "M" ? "Man" : "Woman"}</p>
                 </div>
-                <div className="flex">
+                <div className="flex gap-1">
                     {player.Events.map(event => 
                         <div className="rounded-md border-1 border-purple-600 text-xs text-purple-600 p-1 bg-[#0f1111] h-[1.75rem]">{event}</div>
                     )}
@@ -49,11 +48,11 @@ const handleSelect = (event) => {
             </div>
             {showEvents && 
             <div className="flex gap-2">
-            {eventSelection.map(event => 
-                <div key={event} className="bg-cyan-700 hover:bg-cyan-800 border-1 w-fit h-[2rem] border-cyan-900 p-1 rounded-md">
-                    <p className="text-[#f0eee9] text-sm hover:cursor-pointer mr-1" onClick={() => handleSelectPlayer(player, event)}>{events[event]}</p>
-                </div>
-            )}
+                {eventSelection.map(event => 
+                    <div key={event} className="bg-cyan-700 hover:bg-cyan-800 border-1 w-fit h-[2rem] border-cyan-900 p-1 rounded-md">
+                        <p className="text-[#f0eee9] text-sm hover:cursor-pointer mr-1" onClick={() => handleSelectPlayer(player, event)}>{events[event]}</p>
+                    </div>
+                )}
             </div>}
         </div>
     )

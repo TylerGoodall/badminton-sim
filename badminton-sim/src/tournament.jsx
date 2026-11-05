@@ -404,12 +404,12 @@ useEffect(() => {
 
 if (loading) {
     return (
-        <div className="h-100dvh w-screen bg-[#0f1111] text-[#f0eee9]">Loading...</div>
+        <div className="h-full w-full bg-[#0f1111] text-[#f0eee9]">Loading...</div>
     )
 }
 
     return (
-        <div className="h-100dvh w-screen bg-[#0f1111]">
+        <div className="h-full w-full bg-[#0f1111]">
             <div className="flex p-20 justify-around max-w-5xl">
                 <div className="flex flex-col">
                     <div className="ml-2 mb-2">
@@ -476,7 +476,6 @@ if (loading) {
                     {(event === "MD" || event === "WD" || event === "XD") ? <Doubles /> : <></>}
                 </div>
             </div>
-
             <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleEvent}>Start Game</button>
             
             <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
