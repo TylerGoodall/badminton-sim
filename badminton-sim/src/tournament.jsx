@@ -450,15 +450,15 @@ if (loading) {
                 <div className="bg-green-600 w-75 h-100 p-4 mt-4">
                     <svg className="w-full h-full">
                         <rect width={265} height={365} style={{fill: "transparent", strokeWidth: 2, stroke: "#f0eee9"}}/>
-                        <line x1={10} x2={10} y1={0} y2={365} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
-                        <line x1={255} x2={255} y1={0} y2={365} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
-                        <line x1={0} x2={265} y1={10} y2={10} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
-                        <line x1={0} x2={265} y1={355} y2={355} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
-                        <line x1={0} x2={265} y1={128} y2={128} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
-                        <line x1={0} x2={265} y1={236} y2={236} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
-                        <line x1={0} x2={265} y1={182} y2={182} style={{strokeWidth: 2, stroke: "#f0eee9", strokeDasharray: 5}}/>
-                        <line x1={132} x2={132} y1={0} y2={128} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
-                        <line x1={132} x2={132} y1={365} y2={236} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
+                        <line x1={'5%'} x2={'5%'} y1={0} y2={'100%'} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
+                        <line x1={'95%'} x2={'95%'} y1={0} y2={'100%'} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
+                        <line x1={0} x2={'100%'} y1={'5%'} y2={'5%'} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
+                        <line x1={0} x2={'100%'} y1={'95%'} y2={'95%'} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
+                        <line x1={0} x2={'100%'} y1={'35%'} y2={'35%'} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
+                        <line x1={0} x2={'100%'} y1={'65%'} y2={'65%'} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
+                        <line x1={0} x2={'100%'} y1={'50%'} y2={'50%'} style={{strokeWidth: 2, stroke: "#f0eee9", strokeDasharray: 5}}/>
+                        <line x1={'50%'} x2={'50%'} y1={0} y2={'35%'} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
+                        <line x1={'50%'} x2={'50%'} y1={'100%'} y2={'65%'} style={{strokeWidth: 2, stroke: "#f0eee9"}}/>
                         {playerWonPoint && <rect width={265} height={182} style={{fill: "#03fc60", opacity: 0.6}}/>}
                         {opponentWonPoint && <rect width={265} height={182} x={0} y={182} style={{fill: "#03fc60", opacity: 0.6}}/>}
                     </svg>

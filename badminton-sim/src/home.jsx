@@ -5,6 +5,13 @@ import Play from './play'
 function Home() {
 const navigate = useNavigate();
 
+const scrollToHowToPlay = () => {
+  window.scrollTo({
+    top: document.documentElement.scrollHeight,
+    behavior: 'auto'
+  })
+}
+
   return (
     <>
       <div className='h-screen w-full bg-[#0f1111]'>
@@ -26,8 +33,27 @@ const navigate = useNavigate();
           <h2 className='text-9xl text-[#f0eee9] font-bold mb-4'>5-0</h2>
           <p className='text-2xl text-[#f0eee9] font-bold mb-2'>Build your team and simulate the tournament.</p>
           <button className='h-[3.5rem] w-[16rem] bg-sky-600 rounded-xl text-[#f0eee9] text-3xl font-bold hover:bg-sky-700 hover:cursor-pointer' onClick={() => navigate("/play")}>Play 5-0</button>
-          <button className='h-[2.5rem] w-[16rem] bg-[#0f1111] border-[#595959] border-1 rounded-xl text-[#f0eee9] text-xl font-bold hover:bg-[#303636] hover:cursor-pointer'>How to play</button>
+          <button className='h-[2.5rem] w-[16rem] bg-[#0f1111] border-[#595959] border-1 rounded-xl text-[#f0eee9] text-xl font-bold hover:bg-[#303636] hover:cursor-pointer' onClick={scrollToHowToPlay}>How to play</button>
           <p className='text-2xl text-[#f0eee9] font-bold mt-2'>8 Players. 5 Events. 1 Tournament.</p>
+        </div>
+        <div className='bg-[#0f1111] flex flex-col gap-6 justify-items-center -translate-y-84 p-10'>
+          <h2 className='text-[#f0eee9] font-bold text-3xl'>How to play</h2>
+          <div className='flex gap-6'>
+            <div className='w-[3rem] h-[3rem] bg-sky-900 rounded-xl text-[#f0eee9] text-center text-lg place-content-center font-bold'>1</div>
+            <div className='text-[#f0eee9] font-bold text-center place-content-center'>Spin an event</div>
+          </div>
+          <div className='flex gap-6'>
+            <div className='w-[3rem] h-[3rem] bg-sky-900 rounded-xl text-[#f0eee9] text-center text-lg place-content-center font-bold'>2</div>
+            <div className='text-[#f0eee9] font-bold text-center place-content-center'>Select a player</div>
+          </div>
+          <div className='flex gap-6'>
+            <div className='w-[3rem] h-[3rem] bg-sky-900 rounded-xl text-[#f0eee9] text-center text-lg place-content-center font-bold'>3</div>
+            <div className='text-[#f0eee9] font-bold text-center place-content-center'>Draft your team</div>
+          </div>
+          <div className='flex gap-6'>
+            <div className='w-[3rem] h-[3rem] bg-sky-900 rounded-xl text-[#f0eee9] text-center text-lg place-content-center font-bold'>4</div>
+            <div className='text-[#f0eee9] font-bold text-center place-content-center'>Simulate the tournament</div>
+          </div>
         </div>
       </div>
     </>
