@@ -53,6 +53,24 @@ const [playerWonPoint, setPlayerWonPoint] = useState(false);
 const [opponentWonPoint, setOpponetWonPoint] = useState(false);
 
 const [playerWon, setPlayerWon] = useState(false);
+const [modalResolve, setModalResolve] = useState(null);
+
+const waitForModal = () => {
+    setIsOpen(true);
+
+    return new Promise((resolve) => {
+        setModalResolve(() => resolve);
+    })
+};
+
+const handleModalClose = () => {
+    setIsOpen(false);
+    
+    if (modalResolve) {
+        modalResolve();
+        setModalResolve(null);
+    }
+}
 
 const resetScoreboard = () => {
     setPlayerSet1Score();
@@ -293,21 +311,17 @@ const simTournament = async (players, opponents) => {
             console.log(`Winner: ${winner.Name}`);
 
             if (players.length === 2) {
-                console.log(`dou match fin: include ${players[0].Name} ${matchPlayers.flat().includes(players[0])}`)
                 if (matchPlayers.flat().includes(players[0])) {
-                    console.log(`dou match winner include: ${players[0].Name} ${winner.flat().includes(players[0])}`);
                     if (!winner.flat().includes(players[0])) {
                         setPlayerWon(false);
-                        setIsOpen(true);
-                        await delay(500);
+                        await waitForModal();
                     }
                 }
             } else {
                 if (matchPlayers.includes(players)) {
                     if (winner !== players) {
                         setPlayerWon(false);
-                        setIsOpen(true);
-                        await delay(500);
+                        await waitForModal();
                     }
                 }
             }
@@ -319,14 +333,12 @@ const simTournament = async (players, opponents) => {
     if (players.length === 2) {
         if (remainingPlayers.flat().includes(players[0])) {
             setPlayerWon(true);
-            setIsOpen(true);
-            await delay(500);
+            await waitForModal();
         }
     } else {
         if (remainingPlayers.find(a => a.Name == players.Name)) {
             setPlayerWon(true);
-            setIsOpen(true);
-            await delay(500);
+            await waitForModal();
         }
     }
 }
@@ -478,13 +490,13 @@ if (loading) {
             </div>
             <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleEvent}>Start Game</button>
             
-            <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
+            {isOpen && <Modal isOpen={isOpen} onClose={handleModalClose/*() => setIsOpen(false)*/}>
                 {playerWon ? 
                     <p className="text-lime-400 font-bold text-center">You Won</p>
                 :
                     <p className="text-red-400 font-bold text-center">You Lost</p>
                 }
-            </Modal>
+            </Modal>}
         </div>
     )
 };
