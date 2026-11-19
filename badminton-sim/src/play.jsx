@@ -219,6 +219,13 @@ const handleReroll = async () => {
     await handleSpin();
 }
 
+/*const handleNav = () => {
+    const url = `/tournament/${JSON.stringify(selected)}`;
+    const encoded = encodeURI(url);
+    console.log(encoded);
+    navigate(encoded);
+}*/
+
 useEffect(() => {
     //generatePlayers();
     //setLoading(false);
@@ -305,26 +312,8 @@ if (loading) {
                             </div>
                         </div>
                     </div>
-
-                    {/*selPlayer != null ? <div className="text-[#f0eee9]">You selected {selPlayer.Name}</div> : <></>*/}
                 </div>
                 <div className="basis-1/2">
-                    {/*selPlayers !== 8 && <div className="flex flex-col">
-                        {reroll !== 0 && clicked ? <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleReroll}>Reroll<IoReload className="inline ml-1 mr-1"/> ({reroll} left)</button> : <></>}
-                        <div className="flex flex-col">
-                            <div className="flex basis-1/2 mb-2">
-                                <p className="text-gray-100 mr-28">Event</p>
-                                <p className="text-gray-100">Gender</p>
-                            </div>
-                            <div className="flex basis-1/2 mb-2">
-                                <p className="w-[9rem] h-[2rem] border-2 border-gray-400 bg-gray-200 rounded-lg text-md text-[#0f1111] p-0.5 text-center mr-5">{events[event?.Event]}</p>
-                                <p className="w-[5rem] h-[2rem] border-2 border-gray-400 bg-gray-200 rounded-lg text-[#0f1111] p-0.5 text-center">{genders[event?.Gender]}</p>
-                            </div>
-                        </div>
-                        <div className="flex w-[14rem] justify-center">
-                            {showSpin && <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleSpin}>Spin</button>}
-                        </div>
-                    </div>*/}
                     {clicked ? 
                         <div className="w-xl bg-[#262b2b] border-2 border-[#595959] rounded-lg flex flex-col">
                             <div className="flex justify-between items-center p-2">
@@ -349,7 +338,7 @@ if (loading) {
                             </div>
                         </div>
                         : 
-                            selPlayers === 8 ? <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={() => navigate(`/tournament/${JSON.stringify(selected)}`)}>Start Tournament</button> 
+                            selPlayers === 8 ? <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={() => navigate(`/tournament`, {state: selected})/*() => navigate(`/tournament/${JSON.stringify(selected)}`)*/}>Start Tournament</button> 
                             : 
                             <div className="flex flex-col">
                                 <div className="flex flex-col">

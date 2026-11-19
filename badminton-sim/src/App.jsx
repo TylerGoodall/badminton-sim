@@ -9,7 +9,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />}></Route>
         <Route path="/play" element={<Play />}></Route>
-        <Route path="/tournament/:player" element={<Tournament />}></Route>
+        <Route path="/tournament" element={<Tournament />}></Route>
       </Routes>
     </>
   )

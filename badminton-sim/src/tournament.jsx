@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useLocation } from "react-router-dom";
 import { createPortal } from "react-dom";
 
 function Modal({isOpen, onClose, children}) {
@@ -17,6 +17,7 @@ function Modal({isOpen, onClose, children}) {
 }
 
 function Tournament() {
+const location = useLocation(); 
 const params = useParams();
 const [isOpen, setIsOpen] = useState(false);
 const [selected, setSelected] = useState();
@@ -405,7 +406,8 @@ function Doubles(){
 };
 
 useEffect(() => {
-    setSelected(JSON.parse(params.player));
+    setSelected(location.state);
+    //setSelected(JSON.parse(params.player));
     fetch('/players.json')
     .then(response => response.json())
     .then(data => {
