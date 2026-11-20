@@ -423,40 +423,40 @@ if (loading) {
 }
 
     return (
-        <div className="h-full w-full bg-[#0f1111]">
-            <div className="flex p-20 justify-around max-w-5xl">
+        <div className="min-h-screen w-screen bg-[#0f1111]">
+            <div className="flex flex-col lg:flex-row p-20 justify-around max-w-5xl mx-auto">
                 <div className="flex flex-col">
                     <div className="ml-2 mb-2">
                         <p className="text-[#595959] text-sm mb-2">Event {eventsNum[event]} of 5 </p>
                         <h2 className="text-[#f0eee9] font-bold mb-2">{events[event]}</h2>
                         <h2 className="text-[#f0eee9] font-bold mb-2">{rounds[round]}</h2>
                     </div>
-                    <div className="w-md h-[10rem] bg-[#262b2b] rounded-2xl border-1 border-[#595959]">
+                    <div className="w-sm sm:w-md sm:h-[10rem] bg-[#262b2b] rounded-2xl border-1 border-[#595959]">
                         <div className="flex p-2 justify-between">
                             <div className="flex items-center">
                                 <p className="text-[#f0eee9] font-bold mr-2">{player?.Overall}</p>
-                                <p className="text-[#f0eee9] mr-2">{player?.Name}</p>
+                                <p className="text-sm sm:text-lg text-[#f0eee9] mr-2">{player?.Name}</p>
                                 {(event === "MS" || event === "WS") && (selected[event].toString() === player?.Name) ? <p className="text-[#595959]">You</p> : <></>}
                                 {(event === "MD" || event === "WD" || event === "XD") && (selected[event].sort().toString() === player?.Name) ? <p className="text-[#595959]">You</p> : <></>}
                             </div>
                             <div className="flex">
-                                <div className={`w-[4rem] h-[4rem] bg-[#0f1111] ${playerSet1Score >= 21 && (playerSet1Score - opponentSet1Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-[#595959] text-[#f0eee9]`} rounded-xl text-center text-lg place-content-center mr-1`}>{playerSet1Score}</div>
-                                <div className={`w-[4rem] h-[4rem] bg-[#0f1111] ${playerSet2Score >= 21 && (playerSet2Score - opponentSet2Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-[#595959] text-[#f0eee9]`} rounded-xl text-center text-lg place-content-center mr-1`}>{playerSet2Score}</div>
-                                <div className={`w-[4rem] h-[4rem] bg-[#0f1111] ${playerSet3Score >= 21 && (playerSet3Score - opponentSet3Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-[#595959] text-[#f0eee9]`} rounded-xl text-center text-lg place-content-center`}>{playerSet3Score}</div>
+                                <div className={`w-[3rem] h-[3rem] sm:w-[4rem] sm:h-[4rem] bg-[#0f1111] ${playerSet1Score >= 21 && (playerSet1Score - opponentSet1Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-[#595959] text-[#f0eee9]`} rounded-xl text-center text-lg place-content-center mr-1`}>{playerSet1Score}</div>
+                                <div className={`w-[3rem] h-[3rem] sm:w-[4rem] sm:h-[4rem] bg-[#0f1111] ${playerSet2Score >= 21 && (playerSet2Score - opponentSet2Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-[#595959] text-[#f0eee9]`} rounded-xl text-center text-lg place-content-center mr-1`}>{playerSet2Score}</div>
+                                <div className={`w-[3rem] h-[3rem] sm:w-[4rem] sm:h-[4rem] bg-[#0f1111] ${playerSet3Score >= 21 && (playerSet3Score - opponentSet3Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-[#595959] text-[#f0eee9]`} rounded-xl text-center text-lg place-content-center`}>{playerSet3Score}</div>
                             </div>
                         </div>
                         <div className="border-1 border-[#595959]"/>
                         <div className="flex p-2 justify-between">
                             <div className="flex items-center">
                                 <p className="text-[#f0eee9] font-bold mr-2">{opponent?.Overall}</p>
-                                <p className="text-[#f0eee9] mr-2">{opponent?.Name}</p>
+                                <p className="text-sm sm:text-lg text-[#f0eee9] mr-2">{opponent?.Name}</p>
                                 {(event === "MS" || event === "WS") && (selected[event].toString() === opponent?.Name) ? <p className="text-[#595959]">You</p> : <></>}
                                 {(event === "MD" || event === "WD" || event === "XD") && (selected[event].sort().toString() === opponent?.Name) ? <p className="text-[#595959]">You</p> : <></>}
                             </div>
                             <div className="flex">
-                                <div className={`w-[4rem] h-[4rem] bg-[#0f1111] ${opponentSet1Score >= 21 && (opponentSet1Score - playerSet1Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-[#595959] text-[#f0eee9]`} rounded-xl text-center text-lg place-content-center mr-1`}>{opponentSet1Score}</div>
-                                <div className={`w-[4rem] h-[4rem] bg-[#0f1111] ${opponentSet2Score >= 21 && (opponentSet2Score - playerSet2Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-[#595959] text-[#f0eee9]`} rounded-xl text-center text-lg place-content-center mr-1`}>{opponentSet2Score}</div>
-                                <div className={`w-[4rem] h-[4rem] bg-[#0f1111] ${opponentSet3Score >= 21 && (opponentSet3Score - playerSet3Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-[#595959] text-[#f0eee9]`} rounded-xl text-center text-lg place-content-center`}>{opponentSet3Score}</div>
+                                <div className={`w-[3rem] h-[3rem] sm:w-[4rem] sm:h-[4rem] bg-[#0f1111] ${opponentSet1Score >= 21 && (opponentSet1Score - playerSet1Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-[#595959] text-[#f0eee9]`} rounded-xl text-center text-lg place-content-center mr-1`}>{opponentSet1Score}</div>
+                                <div className={`w-[3rem] h-[3rem] sm:w-[4rem] sm:h-[4rem] bg-[#0f1111] ${opponentSet2Score >= 21 && (opponentSet2Score - playerSet2Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-[#595959] text-[#f0eee9]`} rounded-xl text-center text-lg place-content-center mr-1`}>{opponentSet2Score}</div>
+                                <div className={`w-[3rem] h-[3rem] sm:w-[4rem] sm:h-[4rem] bg-[#0f1111] ${opponentSet3Score >= 21 && (opponentSet3Score - playerSet3Score >= 2) ? `border-2 border-lime-600 text-lime-600` : `border-1 border-[#595959] text-[#f0eee9]`} rounded-xl text-center text-lg place-content-center`}>{opponentSet3Score}</div>
                             </div>
                         </div>
                     </div>

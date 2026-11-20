@@ -184,3 +184,20 @@
     border-right-color: var(--border);
   }
 }
+
+html {
+    background-color: #0f1111;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: #0f1111;
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #0f1111;
+}
