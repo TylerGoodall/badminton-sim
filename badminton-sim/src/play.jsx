@@ -247,93 +247,93 @@ if (loading) {
     return(
         <div className="h-full w-full bg-[#0f1111]">
             {console.log(`Selected: ${JSON.stringify(selected)}`)}
-            <div className="flex p-[10rem] justify-center">
+            <div className="flex flex-col md:flex-row p-[4rem] sm:p-[8rem] md:p-[10rem] sm:gap-6 justify-center">
                 <div className="basis-1/2">
                     <div className="flex gap-6 ml-2 mb-2">
-                        <h2 className="text-xl text-[#f0eee9] font-bold">Your Team</h2>
-                        <button className="w-[6rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700" onClick={() => location.reload()}>Restart<IoReload className="inline ml-1 font-bold"/></button>
+                        <h2 className="sm:text-xl text-[#f0eee9] font-bold">Your Team</h2>
+                        <button className="sm:w-[6rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700" onClick={() => location.reload()}>Restart<IoReload className="inline ml-1 font-bold"/></button>
                     </div>
                     <div className="flex gap-[1rem] mb-2">
-                        <div className="w-[8rem] bg-[#262b2b] h-[8rem] border-2 border-[#595959] rounded-lg justify-center items-center">
-                            <p className="text-[#f0eee9] text-sm text-center p-0.5">Men's Singles</p>
+                        <div className="w-[6rem] h-[6rem] sm:w-[8rem] bg-[#262b2b] sm:h-[8rem] border-2 border-[#595959] rounded-lg justify-center items-center">
+                            <p className="text-[#f0eee9] text-xs sm:text-sm text-center p-0.5">Men's Singles</p>
                             <div className="border-1 border-[#595959]"/>
-                            <div className="w-full h-[6rem] flex justify-center items-center">
-                                <div className="w-[4rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] justify-center place-content-center">
-                                    <p className="text-[#f0eee9] font-bold text-center">{selected.MS}</p>
+                            <div className="w-full h-[4rem] sm:h-[6rem] flex justify-center items-center">
+                                <div className="w-[3rem] h-[3rem] sm:w-[4rem] sm:h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] justify-center place-content-center">
+                                    <p className="text-xs sm:text-lg text-[#f0eee9] font-bold text-center">{selected.MS}</p>
                                 </div>
                             </div>
                         </div>
-                        <div className="w-[8rem] bg-[#262b2b] h-[8rem] border-2 border-[#595959] rounded-lg">
-                            <p className="text-[#f0eee9] text-sm text-center p-0.5">Women's Singles</p>
+                        <div className="w-[6rem] h-[6rem] sm:w-[8rem] bg-[#262b2b] sm:h-[8rem] border-2 border-[#595959] rounded-lg">
+                            <p className="text-[#f0eee9] text-[0.7rem] sm:text-sm text-center p-0.5">Women's Singles</p>
                             <div className="border-1 border-[#595959]"/>
-                            <div className="w-full h-[6rem] flex justify-center items-center">
-                                <div className="w-[4rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
-                                    <p className="text-[#f0eee9] font-bold text-center">{selected.WS}</p>
+                            <div className="w-full h-[4rem] sm:h-[6rem] flex justify-center items-center">
+                                <div className="w-[3rem] h-[3rem] sm:w-[4rem] sm:h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                                    <p className="text-xs sm:text-lg text-[#f0eee9] font-bold text-center">{selected.WS}</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div className="w-[17rem] bg-[#262b2b] h-[8rem] border-2 border-[#595959] rounded-lg mb-2">
-                        <p className="text-[#f0eee9] text-sm text-center p-0.5">Men's Doubles</p>
+                    <div className="w-[13rem] h-[6rem] sm:w-[17rem] bg-[#262b2b] sm:h-[8rem] border-2 border-[#595959] rounded-lg mb-2">
+                        <p className="text-[#f0eee9] text-xs sm:text-sm text-center p-0.5">Men's Doubles</p>
                         <div className="border-1 border-[#595959]"/>
-                        <div className="w-full h-[6rem] flex justify-center items-center gap-10">
-                            <div className="w-[4rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
-                                <p className="text-[#f0eee9] font-bold text-center">{selected.MD[0]}</p>
+                        <div className="w-full h-[4rem] sm:h-[6rem] flex justify-center items-center gap-10">
+                            <div className="w-[3rem] h-[3rem] sm:w-[4rem] sm:h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                                <p className="text-xs sm:text-lg text-[#f0eee9] font-bold text-center">{selected.MD[0]}</p>
                             </div>
-                            <div className="w-[4rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
-                                <p className="text-[#f0eee9] font-bold text-center">{selected.MD[1]}</p>
+                            <div className="w-[3rem] h-[3rem] sm:w-[4rem] sm:h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                                <p className="text-xs sm:text-lg text-[#f0eee9] font-bold text-center">{selected.MD[1]}</p>
                             </div>
                         </div>
                     </div>
 
-                    <div className="w-[17rem] bg-[#262b2b] h-[8rem] border-2 border-[#595959] rounded-lg mb-2">
-                        <p className="text-[#f0eee9] text-sm text-center p-0.5">Women's Doubles</p>
+                    <div className="w-[13rem] h-[6rem] sm:w-[17rem] bg-[#262b2b] sm:h-[8rem] border-2 border-[#595959] rounded-lg mb-2">
+                        <p className="text-[#f0eee9] text-xs sm:text-sm text-center p-0.5">Women's Doubles</p>
                         <div className="border-1 border-[#595959]"/>
-                        <div className="w-full h-[6rem] flex justify-center items-center gap-10">
-                            <div className="w-[4rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
-                                <p className="text-[#f0eee9] font-bold text-center">{selected.WD[0]}</p>
+                        <div className="w-full h-[4rem] sm:h-[6rem] flex justify-center items-center gap-10">
+                            <div className="w-[3rem] h-[3rem] sm:w-[4rem] sm:h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                                <p className="text-xs sm:text-lg text-[#f0eee9] font-bold text-center">{selected.WD[0]}</p>
                             </div>
-                            <div className="w-[4rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
-                                <p className="text-[#f0eee9] font-bold text-center">{selected.WD[1]}</p>
+                            <div className="w-[3rem] h-[3rem] sm:w-[4rem] sm:h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                                <p className="text-xs sm:text-lg text-[#f0eee9] font-bold text-center">{selected.WD[1]}</p>
                             </div>
                         </div>
                     </div>
 
-                    <div className="w-[17rem] bg-[#262b2b] h-[8rem] border-2 border-[#595959] rounded-lg mb-2">
-                        <p className="text-[#f0eee9] text-sm text-center p-0.5">Mixed Doubles</p>
+                    <div className="w-[13rem] h-[6rem] sm:w-[17rem] bg-[#262b2b] sm:h-[8rem] border-2 border-[#595959] rounded-lg mb-2">
+                        <p className="text-[#f0eee9] text-xs sm:text-sm text-center p-0.5">Mixed Doubles</p>
                         <div className="border-1 border-[#595959]"/>
-                        <div className="w-full h-[6rem] flex justify-center items-center gap-10">
-                            <div className="w-[4rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
-                                <p className="text-[#f0eee9] font-bold text-center">{selected.XD[0]}</p>
+                        <div className="w-full h-[4rem] sm:h-[6rem] flex justify-center items-center gap-10">
+                            <div className="w-[3rem] h-[3rem] sm:w-[4rem] sm:h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                                <p className="text-xs sm:text-lg text-[#f0eee9] font-bold text-center">{selected.XD[0]}</p>
                             </div>
-                            <div className="w-[4rem] h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
-                                <p className="text-[#f0eee9] font-bold text-center">{selected.XD[1]}</p>
+                            <div className="w-[3rem] h-[3rem] sm:w-[4rem] sm:h-[4rem] border-1 border-dashed border-gray-400 rounded-lg bg-[#0f1111] place-content-center">
+                                <p className="text-xs sm:text-lg text-[#f0eee9] font-bold text-center">{selected.XD[1]}</p>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div className="basis-1/2">
                     {clicked ? 
-                        <div className="w-xl bg-[#262b2b] border-2 border-[#595959] rounded-lg flex flex-col">
+                        <div className="md:w-sm lg:w-xl bg-[#262b2b] border-2 border-[#595959] rounded-lg flex flex-col">
                             <div className="flex justify-between items-center p-2">
                                 <div className="flex flex-col">
                                     <div className="flex basis-1/2 mb-1 ml-2">
-                                        <p className="text-[#595959] text-sm">Event Spun</p>
+                                        <p className="text-[#595959] text-xs sm:text-sm">Event Spun</p>
                                     </div>
                                     <div className="flex basis-1/2 mb-1">
-                                        <p className="w-[9rem] h-[2rem] text-md text-[#f0eee9] text-center">{events[event?.Event]}</p>
-                                        <div className="border-1 border-[#595959]"/>
-                                        <p className="w-[5rem] h-[2rem] text-[#f0eee9] text-center">{genders[event?.Gender]}</p>
+                                        <p className="w-[5.5rem] sm:w-[9rem] h-[2rem] text-[0.725rem] sm:text-lg text-[#f0eee9] text-center">{events[event?.Event]}</p>
+                                        <div className="h-[1.25rem] sm:h-[2rem] border-1 border-[#595959]"/>
+                                        <p className="w-[3rem] sm:w-[5rem] h-[2rem] text-[0.725rem] sm:text-lg text-[#f0eee9] text-center">{genders[event?.Gender]}</p>
                                     </div>
                                 </div>
                                 <div>
-                                    {reroll !== 0 && clicked ? <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleReroll}>Reroll<IoReload className="inline ml-1 mr-1"/> ({reroll} left)</button> : <></>}
+                                    {reroll !== 0 && clicked ? <button className="w-[6.75rem] sm:w-[8rem] text-[0.825rem] sm:text-md bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleReroll}>Reroll<IoReload className="inline ml-1 mr-1"/> ({reroll} left)</button> : <></>}
                                 </div>
                             </div>
                             <div className="border-1 border-[#595959] mb-1"/>
                             <div className="p-2">
-                                <p className="text-[#f0eee9] mb-2 p-1">Pick any player and then select the event to play them in.</p>
+                                <p className="text-sm sm:text-lg text-[#f0eee9] mb-2 p-1">Pick any player and then select the event to play them in.</p>
                                 {listPlayers()} 
                             </div>
                         </div>

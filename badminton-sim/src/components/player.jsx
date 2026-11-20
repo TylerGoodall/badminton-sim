@@ -49,8 +49,8 @@ const handleSelect = (event) => {
             {showEvents && 
             <div className="flex gap-2">
                 {eventSelection.map(event => 
-                    <div key={event} className="bg-cyan-700 hover:bg-cyan-800 border-1 w-fit h-[2rem] border-cyan-900 p-1 rounded-md">
-                        <p className="text-[#f0eee9] text-sm hover:cursor-pointer mr-1" onClick={() => handleSelectPlayer(player, event)}>{events[event]}</p>
+                    <div key={event} className="bg-cyan-700 hover:bg-cyan-800 border-1 w-fit h-[1.5rem] sm:h-[2rem] border-cyan-900 p-1 rounded-md">
+                        <p className="text-[#f0eee9] text-[0.53rem] sm:text-sm hover:cursor-pointer mr-1" onClick={() => handleSelectPlayer(player, event)}>{events[event]}</p>
                     </div>
                 )}
             </div>}
