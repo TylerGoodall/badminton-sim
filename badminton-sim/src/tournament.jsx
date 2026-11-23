@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useLocation } from "react-router-dom";
+import { useParams, useLocation, useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
 
 function Modal({isOpen, onClose, children}) {
@@ -17,9 +17,11 @@ function Modal({isOpen, onClose, children}) {
 }
 
 function Tournament() {
-const location = useLocation(); 
+const location = useLocation();
+const navigate = useNavigate();
 const params = useParams();
 const [isOpen, setIsOpen] = useState(false);
+const [isFinishedOpen, setIsFinishedOpen] = useState(false);
 const [selected, setSelected] = useState();
 const [currentPlayer, setCurrentPlayer] = useState();
 const [player, setPlayer] = useState();
@@ -54,6 +56,8 @@ const [playerWonPoint, setPlayerWonPoint] = useState(false);
 const [opponentWonPoint, setOpponetWonPoint] = useState(false);
 
 const [playerWon, setPlayerWon] = useState(false);
+const [eventWins, setEventWins] = useState(0);
+const [eventsStats, setEventsStats] = useState([]);
 const [modalResolve, setModalResolve] = useState(null);
 
 const waitForModal = () => {
@@ -277,10 +281,11 @@ const simMatch = async (players, currentPlayer) => {
         }
     }
 
-    return (playerSetsWon > opponentSetsWon ? players[0] : players[1])
+    const score = `${playerSetsWon}-${opponentSetsWon}`;
+    return [(playerSetsWon > opponentSetsWon ? players[0] : players[1]), score]
 }
 
-const simTournament = async (players, opponents) => {
+const simTournament = async (players, opponents, eventStats) => {
     let remainingPlayers;
 
     if (players.length === 2) {
@@ -291,6 +296,13 @@ const simTournament = async (players, opponents) => {
     }
 
     for (let i = 0; i < 4; i++) {
+        let round = {
+            round: i,
+            opponent: "",
+            score: "",
+            won: false
+        }
+
         if (players.length === 2) {
             console.log(`is player left: ${remainingPlayers.flat().includes(players[0])}`);
             if (remainingPlayers.flat().includes(players[0])) {
@@ -307,23 +319,49 @@ const simTournament = async (players, opponents) => {
 
         for (let j = 0; j < roundDraw.length; j += 2) {
             const matchPlayers = [roundDraw[j], roundDraw[j+1]]
-            const winner = await simMatch(matchPlayers, players);
+            const result = await simMatch(matchPlayers, players);
+            const winner = result[0];
+            const score = result[1];
+            round.score = score;
             console.log(`Match ${j/2}: ${matchPlayers[0].Name} - ${matchPlayers[1].Name}`)
-            console.log(`Winner: ${winner.Name}`);
+            console.log(`Winner: ${winner.Name}, Score: ${score}`);
 
             if (players.length === 2) {
+                //console.log(`match players, ${matchPlayers.length}: ${JSON.stringify(matchPlayers)}`);
                 if (matchPlayers.flat().includes(players[0])) {
+                    for (let k = 0; k < matchPlayers.length; k++) {
+                        if (!matchPlayers[k].flat().includes(players[0])) {
+                            round.opponent = `${matchPlayers[k][0].Name},${matchPlayers[k][1].Name}`//matchPlayers[k].flat().toString();
+                            break;
+                        }
+                    }
+
                     if (!winner.flat().includes(players[0])) {
                         setPlayerWon(false);
                         await waitForModal();
+                    } else {
+                        round.won = true;
                     }
+
+                    eventStats.rounds.push(round);
                 }
             } else {
                 if (matchPlayers.includes(players)) {
+                    for (let k = 0; k < matchPlayers.length; k++) {
+                        if (matchPlayers[k] !== players) {
+                            round.opponent = matchPlayers[k].Name;
+                            break;
+                        }
+                    }
+
                     if (winner !== players) {
                         setPlayerWon(false);
                         await waitForModal();
+                    } else {
+                        round.won = true;
                     }
+
+                    eventStats.rounds.push(round);
                 }
             }
 
@@ -334,20 +372,31 @@ const simTournament = async (players, opponents) => {
     if (players.length === 2) {
         if (remainingPlayers.flat().includes(players[0])) {
             setPlayerWon(true);
+            setEventWins(eventWins+1);
             await waitForModal();
         }
     } else {
         if (remainingPlayers.find(a => a.Name == players.Name)) {
             setPlayerWon(true);
+            setEventWins(eventWins+1);
             await waitForModal();
         }
     }
+
+    console.log(`EVENT STATS: ${JSON.stringify(eventStats)}`);
+    return eventStats;
 }
 
 const handleEvent = async () => {
+    let tournamentStats = [];
     const allEvents = ["MS", "WS", "MD", "WD", "XD"];
     let playersNotPlayed = [...allPlayers];
     for (let i = 0; i < 5; i++) {
+        let eventStats = {
+            event: i,
+            rounds: []
+        };
+
         setEvent(allEvents[i]);
         console.log(`Event ${events[allEvents[i]]} players - ${selected[allEvents[i]].length}: ${selected[allEvents[i]]}`);
         let players;
@@ -376,8 +425,21 @@ const handleEvent = async () => {
         }
 
         playersNotPlayed = playersNotPlayed.filter(a => !opponents.includes(a));
-        await simTournament(players, opponents);
+        const stats = await simTournament(players, opponents, eventStats);
+        tournamentStats.push(stats);
     }
+    console.log(`ALL EVENTS STATS: ${tournamentStats}`);
+    setEventsStats([tournamentStats]);
+    setIsFinishedOpen(true);
+}
+
+const handleSummary = () => {
+    setIsFinishedOpen(false);
+    navigate(`/summary`, {state: {
+        eventWins: eventWins,
+        players: selected,
+        eventsStats: eventsStats
+    }})
 }
 
 function Doubles(){
@@ -499,6 +561,10 @@ if (loading) {
                     <p className="text-red-400 font-bold text-center">You Lost</p>
                 }
             </Modal>}
+
+            <Modal isOpen={isFinishedOpen} onClose={handleSummary}>
+                <p className="text-[#f0eee9] font-bold text-center">Tournament Finished. Click close to see summary.</p>
+            </Modal>
         </div>
     )
 };
