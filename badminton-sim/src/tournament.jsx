@@ -58,6 +58,7 @@ const [opponentWonPoint, setOpponetWonPoint] = useState(false);
 const [playerWon, setPlayerWon] = useState(false);
 const [eventWins, setEventWins] = useState(0);
 const [eventsStats, setEventsStats] = useState([]);
+const [roundReached, setRoundReached] = useState([]);
 const [modalResolve, setModalResolve] = useState(null);
 
 const waitForModal = () => {
@@ -285,7 +286,7 @@ const simMatch = async (players, currentPlayer) => {
     return [(playerSetsWon > opponentSetsWon ? players[0] : players[1]), score]
 }
 
-const simTournament = async (players, opponents, eventStats) => {
+const simTournament = async (players, opponents, eventStats, roundReached) => {
     let remainingPlayers;
 
     if (players.length === 2) {
@@ -338,6 +339,7 @@ const simTournament = async (players, opponents, eventStats) => {
 
                     if (!winner.flat().includes(players[0])) {
                         setPlayerWon(false);
+                        roundReached = i;
                         await waitForModal();
                     } else {
                         round.won = true;
@@ -356,6 +358,7 @@ const simTournament = async (players, opponents, eventStats) => {
 
                     if (winner !== players) {
                         setPlayerWon(false);
+                        roundReached = i;
                         await waitForModal();
                     } else {
                         round.won = true;
@@ -372,23 +375,27 @@ const simTournament = async (players, opponents, eventStats) => {
     if (players.length === 2) {
         if (remainingPlayers.flat().includes(players[0])) {
             setPlayerWon(true);
+            roundReached = i;
             setEventWins(eventWins+1);
             await waitForModal();
         }
     } else {
         if (remainingPlayers.find(a => a.Name == players.Name)) {
             setPlayerWon(true);
+            roundReached = i;
             setEventWins(eventWins+1);
             await waitForModal();
         }
     }
 
     console.log(`EVENT STATS: ${JSON.stringify(eventStats)}`);
-    return eventStats;
+    console.log(`ROUND REACHED: ${roundReached}`);
+    return [eventStats, roundReached];
 }
 
 const handleEvent = async () => {
     let tournamentStats = [];
+    let roundsReached = [];
     const allEvents = ["MS", "WS", "MD", "WD", "XD"];
     let playersNotPlayed = [...allPlayers];
     for (let i = 0; i < 5; i++) {
@@ -396,6 +403,7 @@ const handleEvent = async () => {
             event: i,
             rounds: []
         };
+        let roundReached = 0;
 
         setEvent(allEvents[i]);
         console.log(`Event ${events[allEvents[i]]} players - ${selected[allEvents[i]].length}: ${selected[allEvents[i]]}`);
@@ -425,11 +433,14 @@ const handleEvent = async () => {
         }
 
         playersNotPlayed = playersNotPlayed.filter(a => !opponents.includes(a));
-        const stats = await simTournament(players, opponents, eventStats);
+        const result = await simTournament(players, opponents, eventStats, roundReached);
+        const stats = result[0];
         tournamentStats.push(stats);
+        roundsReached.push(result[1]);
     }
     console.log(`ALL EVENTS STATS: ${tournamentStats}`);
     setEventsStats([tournamentStats]);
+    setRoundReached(roundsReached);
     setIsFinishedOpen(true);
 }
 
@@ -438,7 +449,8 @@ const handleSummary = () => {
     navigate(`/summary`, {state: {
         eventWins: eventWins,
         players: selected,
-        eventsStats: eventsStats
+        eventsStats: eventsStats,
+        roundReached: roundReached
     }})
 }
 
