@@ -375,15 +375,13 @@ const simTournament = async (players, opponents, eventStats, roundReached) => {
     if (players.length === 2) {
         if (remainingPlayers.flat().includes(players[0])) {
             setPlayerWon(true);
-            roundReached = i;
-            setEventWins(eventWins+1);
+            roundReached = 4;
             await waitForModal();
         }
     } else {
         if (remainingPlayers.find(a => a.Name == players.Name)) {
             setPlayerWon(true);
-            roundReached = i;
-            setEventWins(eventWins+1);
+            roundReached = 4;
             await waitForModal();
         }
     }
@@ -396,6 +394,7 @@ const simTournament = async (players, opponents, eventStats, roundReached) => {
 const handleEvent = async () => {
     let tournamentStats = [];
     let roundsReached = [];
+    let eventsWon = 0;
     const allEvents = ["MS", "WS", "MD", "WD", "XD"];
     let playersNotPlayed = [...allPlayers];
     for (let i = 0; i < 5; i++) {
@@ -437,10 +436,14 @@ const handleEvent = async () => {
         const stats = result[0];
         tournamentStats.push(stats);
         roundsReached.push(result[1]);
+        if (result[1] === 4) {
+            eventsWon++;
+        }
     }
     console.log(`ALL EVENTS STATS: ${tournamentStats}`);
     setEventsStats([tournamentStats]);
     setRoundReached(roundsReached);
+    setEventWins(eventsWon);
     setIsFinishedOpen(true);
 }
 

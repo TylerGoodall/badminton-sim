@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 function Summary() {
 const location = useLocation();
+const navigate = useNavigate();
 const [loading, setLoading] = useState(true);
 const [eventWins, setEventWins] = useState(0);
 const [players, setPlayers] = useState();
@@ -12,7 +13,7 @@ const [eventsStats, setEventsStats] = useState();
 const eventsArr = ["MS", "WS", "MD", "WD", "XD"]
 const events = ["Men's Singles", "Women's Singles", "Men's Doubles", "Women's Doubles", "Mixed Doubles"];
 const rounds = ["R16", "QF", "SF", "Final"];
-const roundsFullName = ["Round of 16", "Quarter-Final", "Semi-Final", "Final"];
+const roundsFullName = ["Round of 16", "Quarter-Final", "Semi-Final", "Runner Up", "Winner"];
 
 useEffect(() => {
     setEventWins(location.state.eventWins);
@@ -32,11 +33,15 @@ if (loading) {
         <div className="w-screen h-full p-5">
             <div className="w-md h-full mx-auto p-4">
                 <p className="mb-4 text-5xl font-bold text-center text-[#f0eee9]">{eventWins}-{5-eventWins}</p>
-                <div className="flex">
-                    {console.log(JSON.stringify(roundReached))}
+                <div className="flex gap-2">
                     {roundReached.map(round =>
                         <div key={round} className="w-full h-auto flex flex-col">
-                            
+                            <p className="text-[#f0eee9] font-bold text-center">{eventsArr[roundReached.indexOf(round)]}</p>
+                            {round === 4 ? 
+                                <div className="w-full h-[1rem] bg-lime-500 rounded-full"></div> 
+                            : 
+                                <div className="w-full h-[1rem] border-1 border-red-500 rounded-full"></div>}
+                            <p className="text-sm text-[#f0eee9] text-center">{roundsFullName[round]}</p>
                         </div>
                     )}
                 </div>
@@ -73,7 +78,7 @@ if (loading) {
                         </div>
                     )}
                 </div>
-                <div className="rounded-lg border-2 border-[#595959] p-4">
+                <div className="rounded-lg border-2 border-[#595959] p-4 mb-4">
                     <p className="text-lg font-bold text-[#595959] mb-4 ">Your Path</p>
                     {console.log(JSON.stringify(eventsStats))}
                     {events.map(event =>
@@ -97,6 +102,7 @@ if (loading) {
                         </div>
                     )}
                 </div>
+                <button className="w-full h-auto rounded-lg bg-lime-700 hover:bg-lime-800 hover:cursor-pointer text-[#f0eee9] p-2" onClick={() => navigate("/play")}>New Run</button>
             </div>
         </div>
     )
