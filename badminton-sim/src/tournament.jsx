@@ -22,6 +22,7 @@ const navigate = useNavigate();
 const params = useParams();
 const [isOpen, setIsOpen] = useState(false);
 const [isFinishedOpen, setIsFinishedOpen] = useState(false);
+const [tournamentStarted, setTournamentStarted] = useState(false);
 const [selected, setSelected] = useState();
 const [currentPlayer, setCurrentPlayer] = useState();
 const [player, setPlayer] = useState();
@@ -392,6 +393,7 @@ const simTournament = async (players, opponents, eventStats, roundReached) => {
 }
 
 const handleEvent = async () => {
+    setTournamentStarted(true);
     let tournamentStats = [];
     let roundsReached = [];
     let eventsWon = 0;
@@ -500,15 +502,18 @@ if (loading) {
 }
 
     return (
-        <div className="min-h-screen w-screen bg-[#0f1111]">
-            <div className="flex flex-col lg:flex-row p-20 justify-around max-w-5xl mx-auto">
+        <div className="min-h-screen w-screen bg-[#0f1111] overflow-x-hidden">
+            <div className="flex flex-col lg:flex-row p-2 sm:p-8 lg:p-12 justify-around max-w-7xl mx-auto">
                 <div className="flex flex-col">
-                    <div className="ml-2 mb-2">
-                        <p className="text-[#595959] text-sm mb-2">Event {eventsNum[event]} of 5 </p>
-                        <h2 className="text-[#f0eee9] font-bold mb-2">{events[event]}</h2>
-                        <h2 className="text-[#f0eee9] font-bold mb-2">{rounds[round]}</h2>
+                    <div className="flex justify-between items-center">
+                        <div className="ml-2 mb-2">
+                            <p className="text-[#595959] text-sm mb-2">Event {eventsNum[event]} of 5 </p>
+                            <h2 className="text-[#f0eee9] font-bold mb-2">{events[event]}</h2>
+                            <h2 className="text-[#f0eee9] font-bold mb-2">{rounds[round]}</h2>
+                        </div>
+                        {!tournamentStarted && <button className="w-[6rem] h-[2.5rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleEvent}>Start</button>}
                     </div>
-                    <div className="w-sm sm:w-md sm:h-[10rem] bg-[#262b2b] rounded-2xl border-1 border-[#595959]">
+                    <div className="w-2xs sm:w-md sm:h-[10rem] bg-[#262b2b] rounded-2xl border-1 border-[#595959]">
                         <div className="flex p-2 justify-between">
                             <div className="flex items-center">
                                 <p className="text-[#f0eee9] font-bold mr-2">{player?.Overall}</p>
@@ -567,7 +572,6 @@ if (loading) {
                     {(event === "MD" || event === "WD" || event === "XD") ? <Doubles /> : <></>}
                 </div>
             </div>
-            <button className="w-[8rem] bg-lime-600 rounded-lg text-[#f0eee9] p-1 hover:bg-lime-700 mb-2" onClick={handleEvent}>Start Game</button>
             
             {isOpen && <Modal isOpen={isOpen} onClose={handleModalClose/*() => setIsOpen(false)*/}>
                 {playerWon ? 
