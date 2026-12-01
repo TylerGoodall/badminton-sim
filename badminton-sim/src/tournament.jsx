@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
 
 function Modal({isOpen, onClose, children}) {
@@ -19,12 +19,10 @@ function Modal({isOpen, onClose, children}) {
 function Tournament() {
 const location = useLocation();
 const navigate = useNavigate();
-const params = useParams();
 const [isOpen, setIsOpen] = useState(false);
 const [isFinishedOpen, setIsFinishedOpen] = useState(false);
 const [tournamentStarted, setTournamentStarted] = useState(false);
 const [selected, setSelected] = useState();
-const [currentPlayer, setCurrentPlayer] = useState();
 const [player, setPlayer] = useState();
 const [allPlayers, setAllPlayers] = useState([]);
 const [loading, setLoading] = useState(true);
@@ -135,7 +133,6 @@ const calcWinProb = (players) => {
                 playerProb -= 0.01
             }
         }
-        console.log(`doubles win prob: ${playerProb}`);
     } else {
         for (const stat of Object.keys(players[0].Stats)) {
             if (players[0].Stats[stat] > players[1].Stats[stat]) {
@@ -191,7 +188,6 @@ const simMatch = async (players, currentPlayer) => {
     let isPlayer = false;
 
     if (currentPlayer.length === 2) {
-        console.log(`include player ${currentPlayer[0].Name}/${currentPlayer[1].Name} : ${players.flat().includes(currentPlayer[0])}`);
         if (players.flat().includes(currentPlayer[0])) {
             console.log(`YOUR SELECTED PLAYER IS PLAYING`);
             isPlayer = true;
@@ -206,7 +202,6 @@ const simMatch = async (players, currentPlayer) => {
             resetScoreboard();
         }
     } else {
-        console.log(`include player ${currentPlayer.Name} : ${players.includes(currentPlayer)}`);
         if (players.includes(currentPlayer)) {
             console.log(`YOUR SELECTED PLAYER IS PLAYING`);
             isPlayer = true;
@@ -306,7 +301,6 @@ const simTournament = async (players, opponents, eventStats, roundReached) => {
         }
 
         if (players.length === 2) {
-            console.log(`is player left: ${remainingPlayers.flat().includes(players[0])}`);
             if (remainingPlayers.flat().includes(players[0])) {
                 setRound(i);
             }
@@ -315,7 +309,7 @@ const simTournament = async (players, opponents, eventStats, roundReached) => {
                 setRound(i);
             }
         }
-        console.log(`Remaining Players: ${remainingPlayers.length}`);
+
         const roundDraw = [...remainingPlayers.sort(() => 0.5 - Math.random())];
         remainingPlayers.splice(0, remainingPlayers.length);
 
@@ -329,7 +323,6 @@ const simTournament = async (players, opponents, eventStats, roundReached) => {
             console.log(`Winner: ${winner.Name}, Score: ${score}`);
 
             if (players.length === 2) {
-                //console.log(`match players, ${matchPlayers.length}: ${JSON.stringify(matchPlayers)}`);
                 if (matchPlayers.flat().includes(players[0])) {
                     for (let k = 0; k < matchPlayers.length; k++) {
                         if (!matchPlayers[k].flat().includes(players[0])) {
@@ -387,8 +380,6 @@ const simTournament = async (players, opponents, eventStats, roundReached) => {
         }
     }
 
-    console.log(`EVENT STATS: ${JSON.stringify(eventStats)}`);
-    console.log(`ROUND REACHED: ${roundReached}`);
     return [eventStats, roundReached];
 }
 
@@ -407,7 +398,6 @@ const handleEvent = async () => {
         let roundReached = 0;
 
         setEvent(allEvents[i]);
-        console.log(`Event ${events[allEvents[i]]} players - ${selected[allEvents[i]].length}: ${selected[allEvents[i]]}`);
         let players;
         let opponents = [];
 
@@ -426,10 +416,8 @@ const handleEvent = async () => {
                     opponents.push([doubleOpponents[j], doubleOpponents[j+1]]);
                 }
             }
-            console.log(`duo opp length: ${opponents.length}`);
         } else {
             players = allPlayers.find(a => a.Name === selected[allEvents[i]]);
-            setCurrentPlayer(players);
             opponents = [...playersNotPlayed.filter(a => a.Name !== players.Name && a.Gender === players.Gender).slice(0, 15)];
         }
 
@@ -442,7 +430,7 @@ const handleEvent = async () => {
             eventsWon++;
         }
     }
-    console.log(`ALL EVENTS STATS: ${tournamentStats}`);
+
     setEventsStats([tournamentStats]);
     setRoundReached(roundsReached);
     setEventWins(eventsWon);
@@ -486,7 +474,6 @@ function Doubles(){
 
 useEffect(() => {
     setSelected(location.state);
-    //setSelected(JSON.parse(params.player));
     fetch('/players.json')
     .then(response => response.json())
     .then(data => {

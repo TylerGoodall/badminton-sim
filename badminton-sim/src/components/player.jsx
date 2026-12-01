@@ -28,11 +28,6 @@ const handleClick = () => {
     setEventSelection(array);
 }
 
-const handleSelect = (event) => {
-    setSelPlayer(player);
-    setEvent(events[event])
-}
-
     return (
         <div key={player.Name} className="flex flex-col gap-1 bg-[#404848] hover:bg-[#373d3d] p-1 rounded-md" onClick={handleClick}>
             <div className="flex justify-between">

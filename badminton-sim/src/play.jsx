@@ -60,11 +60,10 @@ const generatePlayers = () => {
             Gender: gender == 0 ? "M" : "W",
             Events: gender == 0 ? ["MS", "MD", "XD"] : ["WS", "WD", "XD"]
         }
-        allPlayers.push(player)
-        //console.log(player);
+        allPlayers.push(player);
     }
 
-    setPlayers(allPlayers)
+    setPlayers(allPlayers);
 }
 
 const generatePlayerStats = () => {
@@ -186,12 +185,10 @@ const handleSelectPlayer = (player, event) => {
     setClicked(false);
     setShowSpin(true);
     console.log(`Selected Player: ${player.Name}, Event: ${event}`);
-    console.log(`Object: ${JSON.stringify(selected)}`);
 }
 
 function listPlayers() {
     const filteredPlayers = [...remainingPlayers.filter(a => a.Gender === event.Gender)];
-    console.log(`filtered players left: ${JSON.stringify(filteredPlayers)}`)
     const randomisePlayers = [...filteredPlayers.sort(() => Math.random() - .5)];
     const randomPlayers = [...randomisePlayers.slice(0, 5)];
 
@@ -209,7 +206,6 @@ const handleSpin = async () => {
     const randomEvent = Math.floor(Math.random() * remainingEvents.length);
     console.log(`Spun event: ${randomEvent}, ${JSON.stringify(remainingEvents[randomEvent])}`)
     setEvent(remainingEvents[randomEvent]);
-    //await delay(150);
     setClicked(true);
 }
 
@@ -219,16 +215,7 @@ const handleReroll = async () => {
     await handleSpin();
 }
 
-/*const handleNav = () => {
-    const url = `/tournament/${JSON.stringify(selected)}`;
-    const encoded = encodeURI(url);
-    console.log(encoded);
-    navigate(encoded);
-}*/
-
 useEffect(() => {
-    //generatePlayers();
-    //setLoading(false);
     fetch('/players.json')
     .then(response => response.json())
     .then(data => {
@@ -246,7 +233,6 @@ if (loading) {
 
     return(
         <div className="h-full w-full bg-[#0f1111]">
-            {console.log(`Selected: ${JSON.stringify(selected)}`)}
             <div className="flex flex-col md:flex-row p-[4rem] sm:p-[8rem] md:p-[10rem] sm:gap-6 justify-center">
                 <div className="basis-1/2">
                     <div className="flex gap-6 ml-2 mb-2">
