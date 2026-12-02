@@ -1,14 +1,18 @@
-import { useState } from 'react'
+import { Routes, Route } from 'react-router-dom'
+import Home from './home';
+import Play from './play'
+import Tournament from './tournament';
+import Summary from './summary';
 
 function App() {
-
   return (
     <>
-      <div className='h-screen w-screen bg-[#0f1111]'>
-        <div className='flex place-content-center'>
-          <button className='h-[2rem] w-[10rem] bg-gray-200 border-gray-400 border-2 rounded-lg'>Play</button>
-        </div>
-      </div>
+      <Routes>
+        <Route path="/" element={<Home />}></Route>
+        <Route path="/play" element={<Play />}></Route>
+        <Route path="/tournament" element={<Tournament />}></Route>
+        <Route path="/summary" element={<Summary />}></Route>
+      </Routes>
     </>
   )
 }
